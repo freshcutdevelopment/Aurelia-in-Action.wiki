@@ -4,4 +4,17 @@ In this walk through we create the initial version of the my-books project using
 
 # Project Creation
 
+Use CLI to generate the project:
+
+`au new`
+
+`my-books`
+
+`<ENTER>`
+
+`yes`
+
+`yes`
+
 `au run -watch`
+
