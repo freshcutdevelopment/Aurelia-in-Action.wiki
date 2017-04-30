@@ -4,7 +4,7 @@ In this walk through we create the initial version of the my-books project using
 
 # Project Creation
 
-Use CLI to generate the project:
+Use CLI to generate the project by entering the following commands into your terminal or command prompt:
 
 `au new`
 
@@ -17,4 +17,10 @@ Use CLI to generate the project:
 `yes`
 
 `au run -watch`
+
+***
+
+
+
+
 
