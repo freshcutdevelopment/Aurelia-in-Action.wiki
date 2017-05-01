@@ -27,7 +27,7 @@ Use CLI to generate the project by entering the following commands into your ter
 
 ***
 
-Create a new file [app.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.1_app.js). This is the ViewModel for the main view of my-books.
+Replace the contents of the file [app.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.1_app.js). This is the ViewModel for the main view of my-books.
 
 ```
 export class App {
@@ -45,5 +45,24 @@ export class App {
 
 }
 ```
+Replace the contents of file [app.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.2_app.html)
 
+```
+<template>
+  <h1>Add Book</h1>
+
+  <form submit.trigger="addBook()"> #a
+
+    <label for="book-title"></label>
+
+    <input value.bind="bookTitle" #b
+        id="book-title" 
+        type="text" 
+        placeholder="book title..."> 
+
+    <input type="submit">
+    
+  </form>
+</template>
+```
 
