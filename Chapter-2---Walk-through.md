@@ -24,3 +24,22 @@ Use CLI to generate the project by entering the following commands into your ter
 `au run -watch`
 
 ![run application](https://sean-hunter.io/wp-content/uploads/2017/05/ch2_2.png)
+
+***
+`export class App {
+ 
+   constructor(){
+    this.books = [];
+    this.bookTitle = ""; 
+  }
+
+  addBook () { 
+    this.books.push({Title : this.bookTitle});
+    this.bookTitle = "";
+    console.log("Book List ", this.books);
+  }
+
+}`
+
+
+
