@@ -226,6 +226,14 @@ export default function copyFonts() {
     .pipe(gulp.dest(project.paths.fontsOutput));
 }
 ```
+Modify the `aurelia.json` file to add the font source and destination paths. These new locations are referenced from the `copy-fonts.js` file.
 
+```
+  "paths": {
+    ...
+    "fontsInput": "./node_modules/font-awesome/fonts/**/*.*",
+    "fontsOutput": "./fonts"
+  },
+```
 
 
