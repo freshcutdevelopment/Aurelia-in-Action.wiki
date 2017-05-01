@@ -26,6 +26,9 @@ Use CLI to generate the project by entering the following commands into your ter
 ![run application](https://sean-hunter.io/wp-content/uploads/2017/05/ch2_2.png)
 
 ***
+
+Create a new file [app.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.1_app.js). This is the ViewModel for the main view of my-books.
+
 ```
 export class App {
  
