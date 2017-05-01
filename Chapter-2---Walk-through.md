@@ -65,4 +65,47 @@ Replace the contents of file [app.html](https://github.com/freshcutdevelopment/A
   </form>
 </template>
 ```
+Modified [app.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.3_app.html) page to include an un-ordered list of books rendered using a repeat.for binding expression.
 
+```
+<template>
+    <h1>Add Book</h1>
+
+    <form submit.trigger="addBook()">
+
+        <label for="book-title"></label>
+
+        <input value.bind="bookTitle"
+            id="book-title" 
+            type="text" 
+            placeholder="book title..."> 
+
+        <input type="submit">
+
+    </form>
+    <hr/>
+
+    <ul>
+        <li repeat.for="book of books"> ${book.Title} </li>
+    </ul>
+    
+</template>
+```
+The [add-book.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.4_add-book.js) view-model encapsulates the functionality required for adding books to the book-list. This code has been refactored out of the app.js view-model.
+```
+import {bindable} from 'aurelia-framework';
+
+export class AddBook {
+  
+  @bindable books; 
+
+  constructor(){
+    this.bookTitle = ""; 
+  }
+
+  addBook () {
+    this.books.push({Title : this.bookTitle});
+    this.bookTitle = "";
+  }
+}
+```
