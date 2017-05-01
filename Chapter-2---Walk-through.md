@@ -26,7 +26,8 @@ Use CLI to generate the project by entering the following commands into your ter
 ![run application](https://sean-hunter.io/wp-content/uploads/2017/05/ch2_2.png)
 
 ***
-```export class App {
+```
+export class App {
  
    constructor(){
     this.books = [];
