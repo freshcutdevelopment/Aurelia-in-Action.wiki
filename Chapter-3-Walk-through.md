@@ -211,3 +211,21 @@ Modify the `aurelia.json` file to include the font-awesome dependency:
   }
 }
 ```
+Generate a new gulp task to copy the fonts from the font-awesome node modules directory to the directory referenced by the font-awesome CSS file:
+
+`au generate task copy-fonts`
+
+Modify the generated project `aurelia_project\tasks\copy-fonts.js` to copy the fonts from the source to destination path:
+
+```
+import gulp from 'gulp';
+import project from '../aurelia.json';
+
+export default function copyFonts() {
+  return gulp.src(project.paths.fontsInput)
+    .pipe(gulp.dest(project.paths.fontsOutput));
+}
+```
+
+
+
