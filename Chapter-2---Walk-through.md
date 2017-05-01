@@ -16,12 +16,11 @@ Use CLI to generate the project by entering the following commands into your ter
 
 `yes`
 
-`au run -watch`
-
 ***
 
 ![create project](https://sean-hunter.io/wp-content/uploads/2017/05/ch2_1.png)
 
+***
+`au run -watch`
 
-
-
+![run application](https://sean-hunter.io/wp-content/uploads/2017/05/ch2_2.png)
