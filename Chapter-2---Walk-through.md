@@ -109,3 +109,22 @@ export class AddBook {
   }
 }
 ```
+Form for adding new books added to the new [add-book.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.5_add-book.html) view. View logic related to adding books refactored into this new component and removed from the app.html file .
+```
+<template>
+  <h1>Add Book</h1>
+
+  <form submit.trigger="addBook()"> 
+
+    <label for="book-title"></label>
+
+    <input value.bind="bookTitle" 
+        id="book-title" 
+        type="text" 
+        placeholder="book title..."> 
+
+    <input type="submit">
+
+  </form>
+</template>
+```
