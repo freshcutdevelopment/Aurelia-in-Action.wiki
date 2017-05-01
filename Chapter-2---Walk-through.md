@@ -39,7 +39,7 @@ Use CLI to generate the project by entering the following commands into your ter
     console.log("Book List ", this.books);
   }
 
-}`
-
+}
+`
 
 
