@@ -20,6 +20,7 @@ Use CLI to generate the project by entering the following commands into your ter
 
 ***
 
+![create project](https://sean-hunter.io/wp-content/uploads/2017/05/ch2_1.png)
 
 
 
