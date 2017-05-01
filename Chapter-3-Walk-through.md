@@ -235,7 +235,38 @@ Modify the `aurelia.json` file to add the font source and destination paths. The
     "fontsOutput": "./fonts"
   },
 ```
-Modify the `au run -watch` gulp task (`aurelia_project\tasks\run.js`) to call the new command as a part of the `run` pipeline:
+Modify the `build.js` gulp task (`aurelia_project\tasks\build.js`) to call the new command as a part of the `build` step to ensure that we re-copy the files across every time the solution is modified and needs to be re-built:
+
+```
+import gulp from 'gulp';
+import transpile from './transpile';
+import processMarkup from './process-markup';
+import processCSS from './process-css';
+import copyFiles from './copy-files';
+import copyFonts from './copy-fonts';
+import {build} from 'aurelia-cli';
+import project from '../aurelia.json';
+
+export default gulp.series(
+  readProjectConfiguration,
+  gulp.parallel(
+    transpile,
+    processMarkup,
+    processCSS,
+    copyFiles,
+    copyFonts
+  ),
+  writeBundles
+);
+
+function readProjectConfiguration() {
+  return build.src(project);
+}
+
+function writeBundles() {
+  return build.dest();
+}
+```
 
 
 
