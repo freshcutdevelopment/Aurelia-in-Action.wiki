@@ -267,6 +267,16 @@ function writeBundles() {
   return build.dest();
 }
 ```
+### Reference font-awesome in your app.html file
+Modify the app.html file as follows to `require` the font-awesome `CSSResource`:
+
+```
+<template>
+    <require from="bootstrap/css/bootstrap.css"></require>   
+    <require from="font-awesome.css"></require>
+    <router-view></router-view>
+</template>
+```
 
 
 
