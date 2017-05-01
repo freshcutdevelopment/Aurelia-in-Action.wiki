@@ -235,5 +235,7 @@ Modify the `aurelia.json` file to add the font source and destination paths. The
     "fontsOutput": "./fonts"
   },
 ```
+Modify the `au run -watch` gulp task (`aurelia_project\tasks\run.js`) to call the new command as a part of the `run` pipeline:
+
 
 
