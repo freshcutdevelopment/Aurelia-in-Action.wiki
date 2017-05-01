@@ -165,6 +165,9 @@ Modify your `aurelia.json` file so that the Tether library is included in the `p
     ]
   }
 }
+
+***
+
 ```
 # Install Fontawesome
 
@@ -174,6 +177,7 @@ Run the `npm install` command to download the package and make the necessary adj
 
 Modify the `aurelia.json` file to include the font-awesome dependency:
 
+```
 {
        ...
         "name": "vendor-bundle.js",
