@@ -1,3 +1,7 @@
+# Install bootstrap4
+
+Run the au install command to download the package and make the necessary adjustments to the `aurelia.json` file.
+
 `au install bootstrap@4.0.0-alpha.6`
 
 Modify your `aurelia.json` file so that the Tether library is included in the `prepend` section:
@@ -155,6 +159,47 @@ Modify your `aurelia.json` file so that the Tether library is included in the `p
               "resources": [
                   "css/bootstrap.css"
               ]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+# Install Fontawesome
+
+Run the `npm install` command to download the package and make the necessary adjustments to the `aurelia.json` file. At the time of writing the Aurelia-CLI does not yet support this package.
+
+`au install font-awesome -save`
+
+Modify the `aurelia.json` file to include the font-awesome dependency:
+
+{
+       ...
+        "name": "vendor-bundle.js",
+        "prepend": [
+          "node_modules/bluebird/js/browser/bluebird.core.js",
+          "node_modules/aurelia-cli/lib/resources/scripts/configure-bluebird.js",
+          "node_modules/tether/dist/js/tether.min.js",
+          "node_modules/requirejs/require.js"
+        ],
+        "dependencies": [
+        ...
+          "jquery",
+          {
+              "name": "bootstrap",
+              "path": "../node_modules/bootstrap/dist",
+              "main": "js/bootstrap.min",
+              "deps": ["jquery"],
+              "exports": "$",
+              "resources": [
+                  "css/bootstrap.css"
+              ]
+          },
+          {
+              "name": "font-awesome",
+              "path": "../node_modules/font-awesome/css",
+              "main": "font-awesome.css"
           }
         ]
       }
