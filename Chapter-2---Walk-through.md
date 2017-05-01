@@ -164,3 +164,137 @@ Add the [aurelia-fetch-client](https://github.com/aurelia/fetch-client) to the [
 ```
 au install aurelia-fetch-client
 ```
+First implementation of book-api to create class [BookApi.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.10_BookApi.js)a BookApi client that fetches data from the back end REST API and returns it asynchronously via the aurelia-fetch-client.
+
+```
+import {HttpClient} from 'aurelia-fetch-client';
+import {inject} from 'aurelia-framework';
+
+@inject(HttpClient)
+export class BookApi{
+  
+  constructor(http){
+    this.http = http;
+  }
+
+  getBooks(){
+
+    return this.http.fetch('books.json')
+         .then(response => response.json())
+         .then(books => {
+           return books;
+         });
+
+  }
+
+}
+```
+The [book-list.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.11_book-list.js)view-model modified to fetch book list modified to include the logic to fetch a list of books from the REST API using the BookApi service class.
+
+```
+import {bindable} from 'aurelia-framework';
+import {BookApi} from 'book-api';
+import {inject} from 'aurelia-framework';
+
+@inject(BookApi)
+export class BookList {
+  @bindable books;
+
+  constructor(bookApi){
+    this.bookApi = bookApi;
+
+    this.bookApi.getBooks().then(savedBooks => {
+
+      savedBooks.map(book => {
+        this.books.push(book);
+      });
+
+    });
+  }
+}
+```
+The [app.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.12_app.js) file has been modified to include the route configuration necessary to split the application into a main route and a books route for book-management .
+
+```
+export class App {
+  configureRouter(config, router) {
+  this.router = router;
+  config.title = 'My-Books';
+  config.map([ 
+   { route: ['', 'home'], name: 'home', moduleId: 'index' },
+   { route: 'books', name: 'books', moduleId: 'books' },
+  ]);
+  }
+}
+```
+
+The [app.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.13_app.html) view has now been simplified to be just a simple shell with a reference to the router-view. 
+
+```
+<template>
+ <router-view></router-view>
+</template>
+```
+
+The [index.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.14_index.js) file is the view-model for the home page of our application. At this stage it’s bare bones as we don’t need any functionality here at this point.
+
+```
+export class Index{
+}
+```
+Create a new [index.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.15_index.html) view to serve as the new home page for the my-books application. 
+
+```
+<template>
+  <h1>My-Books</h1>
+
+    <p>
+        My-Books allows you to keep track of the books 
+        you've read by adding and rating them as you read.
+    </p>
+
+  <a route-href="route: books;">books</a>
+</template>
+```
+Create a new [books.js](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.16_books.js) view-model. This becomes the new host of the book-management logical that previously sat in the app.js view-model as a part of encapsulating all the book management functionality into a new page. 
+
+```
+export class Books {
+  constructor(){
+    this.books = [];
+  }
+}
+```
+Create a new [books.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.17_books.html) view. This contains the functionality moved across from the app.html page. All the book-management component references have been moved across to this new encapsulated book management page.
+
+```
+<template>
+ <require from="add-book"></require>
+ <require from="book-list"></require>
+
+ <h1>Books</h1>
+ <add-book books.bind="books"></add-book>
+ <hr/>
+ <book-list books.bind="books"></book-list> 
+</template>
+```
+
+The [add-book.html](https://github.com/freshcutdevelopment/Aurelia-in-Action/blob/master/Chapter-2/Listing_2.18_add-book.html) component also needs to be modified to fit the new application layout. Remove the heading from this view as it has now been refactored to the parent view (book.html).
+
+```
+<template>
+  <form submit.trigger="addBook()">
+    <label for="book-title"></label>
+
+    <input value.bind="bookTitle" 
+        id="book-title" 
+        type="text" 
+        placeholder="book title..."> 
+
+    <input type="submit">
+  </form>
+</template>
+```
+
+
+
