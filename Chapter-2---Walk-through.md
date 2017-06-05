@@ -6,15 +6,15 @@ In this walk through we create the initial version of the my-books project using
 
 Use CLI to generate the project by entering the following commands into your terminal or command prompt:
 
-`au new`
+`au new` //Creates new Aurelia project
 
-`my-books`
+`my-books` //Name of the Aurelia project
 
-`<ENTER>`
+`<ENTER>` //Hit enter to select defaults.
 
-`yes`
+`<ENTER>` //Hit enter to 
 
-`yes`
+`<ENTER` //Type yes to
 
 ***
 
