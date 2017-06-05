@@ -12,9 +12,9 @@ Use CLI to generate the project by entering the following commands into your ter
 
 `<ENTER>` //Hit enter to select defaults.
 
-`<ENTER>` //Hit enter to 
+`<ENTER>` //Hit enter to create the project
 
-`<ENTER` //Type yes to
+`<ENTER` //Hit enter to install project dependencies
 
 ***
 
