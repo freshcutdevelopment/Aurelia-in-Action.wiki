@@ -195,5 +195,5 @@ With the view-model in place the last step is to wire up validation triggers in 
   </div>
 </template>
 ``` 
-This completes our implementation of Bootstrap 4 form validation in the edit-book form. You can see this in action and review the entire source code on [https://gist.run/?id=c9c19fbe1e147fc39ac864cf0b694fd1](GistRun). There are many more goodies hidden away in this form. Check out https://www.manning.com/books/aurelia-in-action to read more. At the time of writing we are currently under the Early Access Program. You can download the first chapter free, and feedback via either the books forum or the  [GitHub](https://github.com/freshcutdevelopment/Aurelia-in-Action) repository is much appreciated. 
+This completes our implementation of Bootstrap 4 form validation in the edit-book form. You can see this in action and review the entire source code on [https://gist.run/?id=c9c19fbe1e147fc39ac864cf0b694fd1](GistRun). There are many more goodies hidden away in this form. Check out [Aurelia in Action website](https://www.manning.com/books/aurelia-in-action) to read more. At the time of writing we are currently under the Early Access Program. You can download the first chapter free, and feedback via either the books forum or the  [GitHub](https://github.com/freshcutdevelopment/Aurelia-in-Action) repository is much appreciated. 
 
