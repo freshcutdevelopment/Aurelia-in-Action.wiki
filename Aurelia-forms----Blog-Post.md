@@ -35,8 +35,9 @@ To implement validation in our form we'll need five main components:
 5. A **view** to trigger validation and display results
 
 ## Validation controller
+The `ValidationController` is a component of the Aurelia validation plugin. Each view-model that requires validation has one or more mapped validation controllers. Validation controllers are orchestrators, responsible for receiving validation triggers (such as an input change or blur event) and responding to these triggers by applying the relevant validation feedback to the view via a validation renderer. 
 
-This page consists of a main component `edit-book` which sits as a custom element inside the main `app` component. The first step to adding validation to this form is to inject a new `ValidationController` instance using the `NewInstance` class. The `NewInstance` resolver allows us to inject an instance specific to this view-model, overriding the default dependency injection behavior of singleton within a container. The `ValidationController` is a component of the Aurelia validation plugin. Each view-model that requires validation has one or more mapped validation controllers. Validation controllers are orchestrators, responsible for receiving validation triggers (such as an input change or blur event) and responding to these triggers by applying the relevant validation feedback to the view via a validation renderer. 
+The add-book page consists of a main component `edit-book` which sits as a custom element inside the main `app` component. The first step to adding validation to this form is to inject a new `ValidationController` instance using the `NewInstance` class. The `NewInstance` resolver allows us to inject an instance specific to this view-model, overriding the default dependency injection behavior of singleton within a container. 
 
 ## Validation renderer
 
