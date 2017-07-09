@@ -34,7 +34,14 @@ To implement validation in our form we'll need five main components:
 4. A **validation renderer** to render the results to the view.
 5. A **view** to trigger validation and display results
 
-Let's start by looking at the book-form 
+This page consists of a main component `edit-book` which sits as a custom element inside the main `app` component. The first step to adding validation to this form is to inject a new `ValidationController` instance using the `NewInstance` class. The `NewInstance` resolver allows us to inject an instance specific to this view-model, overriding the default dependency injection behavior of singleton within a container. The validation controller is a component of the Aurelia validation plugin. Each view-model that requires validation has one or more mapped validation controllers. Validation controllers are orchestrators, responsible for receiving validation triggers (such as an input change or blur event) and responding to these triggers by applying the relevant validation feedback to the view via a validation renderer. 
+
+Because we want to render the validation results using Bootstrap styles, the next step is to implement a validation renderer 
+
+The validation renderer is a component of the Aurelia validation plugin that is responsible for rendering validation results to the view. The plugin provides an implementation of this component out of the box, the validation-errors attribute. This custom attribute can be applied to an element and makes all validation errors associated with the element available to both the element and its decedents. 
+
+You can then use markup in the view to display validation results to users. Alternatively, you can implement your own custom validation renderer (as we do in this case). This is useful if you want to avoid muddying the view markup with validation display code and when you have a specific style that should be applied. For example, you can implement a Bootstrap validation renderer to show validation results in a Bootstrap style, or a materialize validation renderer to show validation results in a material design style, and so on. This is my preferred approach to validation, because it keeps the validation display code separated from the main view. 
+
 ```
 import {inject,NewInstance} from 'aurelia-framework';
 import {EventAggregator} from 'aurelia-event-aggregator';
@@ -107,5 +114,5 @@ export class BookForm{
   
 }
 ```
-
+ 
  
