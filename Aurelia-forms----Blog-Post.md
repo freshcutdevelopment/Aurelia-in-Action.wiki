@@ -47,7 +47,7 @@ You can then use markup in the view to display validation results to users. Alte
 
 ## Validation rules
 
-With the validation render in place the next step is to create the validation rules. In this case we'll use a combination of 4 validation rules to validate two input fields:
+With the validation render in place the next step is to create the validation rules. In this case we'll use a combination of 3 validation rules to validate two input fields:
 * **title** : Required validation rule.
 * **timesRead** : Required validation rule, and custom validation rule to ensure that the user specifies a number which is either 0, or a positive integer. Validation rules allow you to apply various constraints to view-model properties. They can be applied either to simple values (such as a string), or to an entire object. Several built-in validation rules come along with the Aurelia framework. The validation rules will be applied as follows:
 
