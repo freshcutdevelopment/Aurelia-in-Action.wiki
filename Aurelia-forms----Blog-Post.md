@@ -22,4 +22,4 @@ Forms are one of the primary ways that users interact with your website. Well-im
 One of the pages in the my-books application provides users with the ability to add new books to their bookshelf. In this blog post we'll look at how to add form validation with [Bootstrap 4](https://v4-alpha.getbootstrap.com/) and the [https://github.com/aurelia/validation](aurelia-validation) plugin to ensure that users provide valid values for the book title, and times-read input fields. We'll also create a naive implementation of Bootstrap style typeahead control by combining a custom attribute, value converters, and custom events. You can see a screenshot of this form below:
 ![my-books form ](https://sean-hunter.io/wp-content/uploads/2017/07/Figure_1.1.png)
 
-https://gist.run/?id=c9c19fbe1e147fc39ac864cf0b694fd1
+Feel free to have a poke around with the source code and check out the running code on GistRun https://gist.run/?id=c9c19fbe1e147fc39ac864cf0b694fd1
