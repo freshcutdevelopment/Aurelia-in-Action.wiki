@@ -141,7 +141,7 @@ export class BookForm{
 ## The validate binding behavior
 You can enlist view elements for validation using the `validate` binding behavior provided by the Aurelia validation plugin. For example, applying validation to an input element is a simple matter of `<input value.bind='title & validate'/>`, which applies the validate binding behavior to the input value binding. 
 
-From there, the view can take as large a role as you want in the validation process. You can use either the validation-errors renderer, which means more validation markup in your view, or a custom validation renderer, which incurs little to no involvement from the view in deciding how the validation results should be displayed to the user. 
+From there, the view can take as large a role as you want in the validation process. You can use either the `validation-errors` renderer, which means more validation markup in your view, or a custom validation renderer, which incurs little to no involvement from the view in deciding how the validation results should be displayed to the user. 
 
 With the view-model in place the last step is to wire up validation triggers in the view itself on the relevant input fields as shown in the following code listing.
 
