@@ -25,7 +25,7 @@ One of the pages in the my-books application provides users with the ability to 
 Feel free to have a poke around with the source code and check out the running application on GistRun https://gist.run/?id=c9c19fbe1e147fc39ac864cf0b694fd1
 
 # Validation
-The Aurelia validation plugin allows you to apply validation to view-model fields bound to input elements in the View. It’s built with the Aurelia architecture in mind, and because of this, it fits hand in glove with Aurelia’s binding and templating engine. There are many validation libraries out there, and if you’ have a favorite library, it’s easy enough to wire it in. The advantage of you get with the Aurelia validation plugin is its ease of use within the Aurelia framework.
+The Aurelia validation plugin allows you to apply validation to view-model fields bound to input elements in the view. It’s built with the Aurelia architecture in mind, and because of this, it fits hand in glove with Aurelia’s binding and templating engine. There are many validation libraries out there, and if you’ have a favorite library, it’s easy enough to wire it in. The advantage of you get with the Aurelia validation plugin is its ease of use within the Aurelia framework. We'll only be able to scratch the surface of what the validation plugin has to offer here. If you are interested in reading more you can check out Jeremy Danyow's great in-depth article on the [http://aurelia.io/hub.html#/doc/article/aurelia/validation/latest/validation-basics/5](Aurelia Hub).
 
 To implement validation in our form we'll need five main components:
 1. The **validation controller** to orchestrate the entire process
@@ -195,4 +195,5 @@ With the view-model in place the last step is to wire up validation triggers in 
   </div>
 </template>
 ``` 
- 
+This completes our implementation of Bootstrap 4 form validation in the edit-book form. You can see this in action and review the entire source code on [https://gist.run/?id=c9c19fbe1e147fc39ac864cf0b694fd1](GistRun). There are many more goodies hidden away in this form. Check out https://www.manning.com/books/aurelia-in-action to read more. At the time of writing we are currently under the Early Access Program. You can download the first chapter free, and feedback via either the books forum or the [https://github.com/freshcutdevelopment/Aurelia-in-Action](GitHub repository) is much appreciated. 
+
