@@ -28,11 +28,11 @@ Feel free to have a poke around with the source code and check out the running a
 The Aurelia validation plugin allows you to apply validation to view-model fields bound to input elements in the View. It’s built with the Aurelia architecture in mind, and because of this, it fits hand in glove with Aurelia’s binding and templating engine. There are many validation libraries out there, and if you’ have a favorite library, it’s easy enough to wire it in. The advantage of you get with the Aurelia validation plugin is its ease of use within the Aurelia framework.
 
 To implement validation in our form we'll need five main components:
-1. The validation controller to orchestrate the entire process
-2. A view-model to validate
-3. Some validation rules that will be applied to the title, times-read view-model properties
-4. A validation renderer to render the results to the view.
-5. A view to trigger validation and display results
+1. The **validation controller** to orchestrate the entire process
+2. A **view-model** to validate
+3. Some **validation rules** that will be applied to the title, times-read view-model properties
+4. A **validation renderer** to render the results to the view.
+5. A **view** to trigger validation and display results
 ```
 abc
 ```
