@@ -67,7 +67,7 @@ With the plumbing of the validation controller, validation renderer, and validat
     });
   }
 ```
-Putting this all together, the `edit-book` view-model looks like this. There are some elements of this code sample that we won't cover here, but stay tuned as these aspects will be covered in chapter 7 of Aurelia in Action:
+Putting this all together, the `edit-book` view-model looks like this. There are some elements of this code sample that we won't cover here, but stay tuned as these aspects will be covered in chapter 7 of Aurelia in Action.
 
 ```
 import {inject,NewInstance} from 'aurelia-framework';
@@ -140,9 +140,58 @@ export class BookForm{
   
 }
 ```
-With the view-model in place the last step is to wire up validation triggers in the view itself on the relevant input fields:
+You can enlist view elements for validation using the `validate` binding behavior provided by the Aurelia validation plugin. For example, applying validation to an input element is a simple matter of `<input value.bind='title & validate'/>`, which applies the validate binding behavior to the input value binding. 
+
+From there, the view can take as large a role as you want in the validation process. You can use either the validation-errors renderer, which means more validation markup in your view, or a custom validation renderer, which incurs little to no involvement from the view in deciding how the validation results should be displayed to the user. 
+
+With the view-model in place the last step is to wire up validation triggers in the view itself on the relevant input fields as shown in the following code listing.
 
 ```
-
+<template>
+  <require from="typeahead"></require>
+  <require from="star-rating"></require>
+  <form class="form card" submit.trigger="addBook()">
+    <div class="card-block">
+      <h4 class="card-title">Add book <i class="fa fa-book" aria-hidden="true"></i></h4>
+      <h6 class="card-subtitle mb-2 text-muted">add a book to your bookshelf</h6>
+      <hr/>
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input name="title" class="form-control" 
+                 placeholder='enter a title' 
+                 value.bind="title & validate"></input> 
+                 <!-- validation trigger added to title input field -->
+        </div>
+        <div class="form-group">
+          <label for="genre">Genre</label>
+          <input value.bind="genre" 
+                 typeahead="items.bind:genres" 
+                 type="text" 
+                 name="genre" 
+                 class="form-control"
+                 ref="selectGenreElement"></input>
+        </div>
+        <div class="form-group">
+          <label for="times-read">Times read</label>
+          <input name=times-read class="form-control" 
+                  value.bind="timesRead & validate"></input> 
+                  <!-- validation trigger added to times-read input field -->
+        </div>
+        <hr/>
+        <star-rating 
+              view-model.ref="starRatingViewModel" 
+              ref="ratingElement" 
+              rating.bind="rating">
+       </star-rating>
+      </form>
+    </div>
+   <div class="card-footer">
+      <button type="submit" class="btn btn-primary col-sm-3 push-sm-9" 
+              disabled.bind="title.length == 0">
+        add
+      </button>  
+   </div>
+  </div>
+</template>
 ``` 
  
