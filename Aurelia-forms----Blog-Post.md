@@ -33,6 +33,8 @@ To implement validation in our form we'll need five main components:
 3. Some **validation rules** that will be applied to the title, times-read view-model properties
 4. A **validation renderer** to render the results to the view.
 5. A **view** to trigger validation and display results
+
+Let's start by looking at the book-form 
 ```
 abc
 ```
