@@ -1,5 +1,5 @@
 # Introducing, Aurelia in Action
-Aurelia in Action is a book targeted at teaching you what you need to build compelling, real-world applications in Aurelia from the ground up. The book centres around a fictional virtual bookshelf application (similar to [Goodreads.com](https://www.goodreads.com/)) called my-books. We start off by creating a bare-bones application via the Aurelia CLI, then progressively layer on various features that users would want in a virtual bookshelf. By the end of the book we've built out a fully fledged SPA, and become familiar with the many tools available in Aurelia's tool-belt along the way. Some of areas covered include:
+Aurelia in Action is a book targeted at teaching you what you need to build compelling, real-world applications in Aurelia from the ground up. The book centres around a fictional virtual bookshelf application (similar to [Goodreads.com](https://www.goodreads.com/)) called my-books. We start off by creating a bare-bones application via the Aurelia CLI, then progressively layer on various features that users would want in a virtual bookshelf. By the end of the book we've built out a fully fledged SPA, giving you the chance familiarise yourself with the many tools available in Aurelia's tool-belt along the way. Some of areas covered include:
 * Binding
 * Templating
 * Custom attributes
