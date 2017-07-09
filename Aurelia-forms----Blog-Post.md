@@ -11,6 +11,7 @@ Aurelia in Action is a book targeted at teaching you what you need to build mind
 * Working with forms
 * Inter-component communication patterns 
 * Deployment
+
 -- just to name a few. 
 
 
