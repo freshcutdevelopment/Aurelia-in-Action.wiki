@@ -70,29 +70,28 @@ With the plumbing of the validation controller, validation renderer, and validat
 Putting this all together, the `edit-book` view-model looks like this. There are some elements of this code sample that we won't cover here, but stay tuned as these aspects will be covered in chapter 7 of Aurelia in Action.
 
 ```
-import {inject,NewInstance} from 'aurelia-framework';
-import {EventAggregator} from 'aurelia-event-aggregator';
+import {inject,NewInstance} from 'aurelia-framework'; //import the new instance class
+import {EventAggregator} from 'aurelia-event-aggregator'; 
 import {BooksApi} from 'books-api';
-import {BootstrapFormRenderer} from 'bootstrap-form-renderer';
-import {ValidationRules, ValidationController} from 'aurelia-validation';
+import {BootstrapFormRenderer} from 'bootstrap-form-renderer'; //import the validation renderer
+import {ValidationRules, ValidationController} from 'aurelia-validation'; //import the validation rules and controller
 
-@inject(EventAggregator, BooksApi, NewInstance.of(ValidationController))
+@inject(EventAggregator, BooksApi, NewInstance.of(ValidationController)) 
+//inject a new instance of the validation controller
 export class BookForm{
   
   constructor(eventAggregator, bookApi, controller){
     this.title = "";
-    this.eventAggregator = eventAggregator;
-  
+    this.eventAggregator = eventAggregator; 
     this.bookApi = bookApi;
     this.controller = controller;
-    this.controller.addRenderer(new BootstrapFormRenderer());
-    
-    this.configureValidationRules();
+    this.controller.addRenderer(new BootstrapFormRenderer()); //configure the validation renderer
+    this.configureValidationRules(); //configure the validation rules
     this.createEventListeners();
   }
   
   configureValidationRules(){
-      ValidationRules.customRule(
+      ValidationRules.customRule( //create the positiveInteger validation rule
       'positiveInteger',
       (value, obj) => value === null || value === undefined 
         || (Number.isInteger(value) || value >= 0),
@@ -100,15 +99,14 @@ export class BookForm{
       );
       
       ValidationRules
-        .ensure('title').required()
-        .ensure('timesRead')
-        .required()
-        .satisfiesRule('positiveInteger').
+        .ensure('title').required() //ensure a title is specified
+        .ensure('timesRead').required() //ensure a value is provided for time-read
+        .satisfiesRule('positiveInteger'). //ensure times-read is a valid value
         on(this);
   }
   
   addBook(){
-    this.controller.validate().then(result => {
+    this.controller.validate().then(result => { //trigger validation when a book is added
       if(result.valid) this.eventAggregator.publish('book-added');  
     });
   }
