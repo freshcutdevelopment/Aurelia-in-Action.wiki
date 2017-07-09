@@ -58,7 +58,7 @@ ValidationRules
         .on(this); //apply the validation rules to the current view-model.
 ```
 ## Executing the validation
-With the plumbing of the validation controller, validation renderer, and validation rules in place the last step is to configure triggers for when we want to execute the validation rules. While where on the subject of the view-model, we'll add a validation trigger to execute the validation rules on form submit, and only raise an `added` notification if the validation results return successfully using the validation controller's `validate` method. This method returns a promise to allow to also handle the case where the validation may take some time (for example a server side validation over HTTP):
+With the plumbing of the validation controller, validation renderer, and validation rules in place, the last step is to configure triggers for when we want to execute the validation rules. While where on the subject of the view-model, we'll add a validation trigger to execute the validation rules on form submit, and only raise an `added` notification if the validation results return successfully using the validation controller's `validate` method. This method returns a promise to allow to also handle the case where the validation may take some time (for example a server side validation over HTTP):
 ```
  addBook(){
     this.controller.validate().then(result => {
