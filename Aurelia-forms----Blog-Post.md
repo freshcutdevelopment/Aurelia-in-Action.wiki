@@ -46,10 +46,9 @@ Because we want to render the validation results using Bootstrap styles, the nex
 You can then use markup in the view to display validation results to users. Alternatively, you can implement your own custom validation renderer (as we do in this case). This is useful if you want to avoid muddying the view markup with validation display code and when you have a specific style that should be applied. For example, you can implement a Bootstrap validation renderer to show validation results in a Bootstrap style, or a [Materialize](http://materializecss.com/) validation renderer to show validation results in a material design style, and so on. This is my preferred approach to validation, because it keeps the validation display code separated from the main view. With the validation renderer created we need to register it with the validation controller `this.controller.addRenderer(new BootstrapFormRenderer())`.
 
 ## Validation rules
-
-With the validation render in place the next step is to create the validation rules. In this case we'll use a combination of 3 validation rules to validate two input fields:
+Validation rules allow you to apply various constraints to view-model properties. They can be applied either to simple values (such as a string), or to an entire object. Several built-in validation rules come along with the Aurelia framework. In this case we'll use a combination of 3 validation rules to validate two input fields:
 * **title** : Required validation rule.
-* **timesRead** : Required validation rule, and custom validation rule to ensure that the user specifies a number which is either 0, or a positive integer. Validation rules allow you to apply various constraints to view-model properties. They can be applied either to simple values (such as a string), or to an entire object. Several built-in validation rules come along with the Aurelia framework. The validation rules will be applied as follows:
+* **timesRead** : Required validation rule, and custom validation rule to ensure that the user specifies a number which is either 0, or a positive integer. The validation rules will be applied as follows:
 
 ```
 ValidationRules
