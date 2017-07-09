@@ -14,10 +14,10 @@ Aurelia in Action is a book targeted at teaching you what you need to build comp
 
 > -- just to name a few. 
 
-In this blog post we'll take a sneak peak at some of the topics covered in chapter 7 - Working with forms. 
+In this blog post we'll take a sneak peek at some of the topics covered in chapter 7 - Working with forms. 
 
 # Working with forms in Aurelia
-Forms are one of the primary ways that users interact with your website. Well-implemented forms make users happy. Conversely, poorly implemented forms can slow down or stop users activity on your site. You can address two of the main aspects of well-built  forms using Aurelia’s data-binding and validation components. Data-binding can be used to provide rapid feedback, guiding the user on the correct form journey by making their next action obvious. Validation can be used to show users the feedback they need to submit the form in a way that’s unobtrusive and avoids breaking user flow. 
+Forms are one of the primary ways that users interact with your website. Well-implemented forms make users happy. Conversely, poorly implemented forms can slow down or stop user's activity on your site. You can address two of the main aspects of well-built  forms using Aurelia’s data-binding and validation components. Data-binding can be used to provide rapid feedback, guiding the user on the correct form journey by making their next action obvious. Validation can be used to show users the feedback they need to submit the form in a way that’s unobtrusive and avoids breaking user flow. 
 
 One of the pages in the my-books application provides users with the ability to add new books to their bookshelf. In this blog post we'll look at how to add form validation with [Bootstrap 4](https://v4-alpha.getbootstrap.com/) and the [https://github.com/aurelia/validation](aurelia-validation) plugin to ensure that users provide valid values for the book title, and times-read input fields. We'll also create a naive implementation of Bootstrap style typeahead control by combining a custom attribute, value converters, and custom events. You can see a screenshot of this form below:
 ![my-books form ](https://sean-hunter.io/wp-content/uploads/2017/07/Figure_1.1.png)
