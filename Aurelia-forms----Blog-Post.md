@@ -14,6 +14,8 @@
 
 > -- just to name a few. 
 
+Save 45% of [Aurelia in Action](https://www.manning.com/books/aurelia-in-action) with discount code `aureliash` at [Manning.com](https://www.manning.com/).
+
 In this blog post we'll take a sneak peek at some of the topics covered in chapter 7 - Working with forms. 
 
 # Working with forms in Aurelia
