@@ -1,7 +1,12 @@
 In the last post in this series, we took a journey through some of the web component technologies that have been popular over the last 10 years. This post wrapped up by providing a brief introduction to the modern web component APIs and [specifications](https://developer.mozilla.org/en-US/docs/Web/Web_Components) which I content are the future of building reusable components for the web. In this post, we'll take a deeper look at how the Aurelia framework, in particular, uses the web component APIs under the hood, and how you can take advantage of web component features such as the Shadow DOM in your Aurelia applications. This post is organized by the different web component specifications. We'll start with HTML Imports, and gradually work our way down to the Shadow DOM.
 
 # HTML Imports and the Require
-[HTML Imports](https://w3c.github.io/webcomponents/spec/imports/) define a method for loading other HTML documents into a parent document. This is very useful in the context of web components when you begin to think of a page as nothing but a hierarchy of bite sized UI widgets composed together. 
+[HTML Imports](https://w3c.github.io/webcomponents/spec/imports/) define a method for loading other HTML documents into a parent document. This is very useful in the context of web components when you begin to think of a page as nothing but a hierarchy of bite sized UI widgets composed together. The main benefits of HTML imports are as follows:
+
+* Web native loading system: Where there are many other mechanisms out there for achieving a similar result, HTML Imports are designed to be built into browsers going forward, which ideally will allow you to load components without the need for any third party dependencies. If you need a third party loader to load modules, then how do you load the loader? Just a thought. 
+* Dependent components are loaded in the order you expect. For example, if you import component `google-map` which imports say `map` then `map` should be loaded first to set up the dependencies. HTML imports provide these out of the box.
+* Native HTML parsing
+* De-duplication of dependencies: If you imagine a dependency graph where two parent components rely on the same child component, the child component will only be loaded once.
 
 You can use HTML imports by adding a `link rel="import"` tag in the head of your page as shown in the below example where we import an `info-card` component into the page. One of the neat things about HTML imports is that you can include everything that the component needs inside the referenced HTML page. This provides consumers of your component with a straightforward way to bring it into your application:
 
@@ -38,3 +43,19 @@ As you can see, Aurelia supports an `html-import-template-loader` which is speci
       this._importElements(frag, link, () => resolve(link.import));
     });
 ```
+
+To use this loader within your Aurelia application it's simply a matter of adding the plugin to Aurelia's bootstrap process in the `main.js` file:
+
+```js
+export function configure(aurelia) {
+  aurelia.use
+    .standardConfiguration()
+    .developmentLogging();
+
+  aurelia.use.plugin('aurelia-html-import-template-loader'); //add the HTML import loader plugin
+
+  aurelia.start().then(a => a.setRoot());
+}
+```
+
+https://www.polymer-project.org/blog/2017-08-22-npm-modules
