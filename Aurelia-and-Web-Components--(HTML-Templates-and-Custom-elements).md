@@ -68,6 +68,24 @@ For various reasons (primarily performance), the Aurelia team chose to create a 
 ```js
 import {bindable} from 'aurelia-framework'; //import bindable decorator to allow message to be passed down from parent component
 export class InfoCard{
+
+  @bindable message;
+
 }
 ```
+
+You then need to create the corresponding view file (which as we saw earlier is just a standard HTML template):
+```html
+<template> 
+  <div class="info-card">
+    <p>${message}</p> <!-- One way string interpolation binding used to render the text content --> 
+  </div>
+</template>
+```
+You can use the custom element as follows:
+
+`<info-card message.bind="myMessage"></info-card>`
+
+This passes the message from a parent component down to the info-card component using one-way data-binding.
+
 
