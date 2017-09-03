@@ -1,7 +1,7 @@
 In this series we explore the Web Component APIs: HTML Imports, Custom elements, HTML Templates, and the Shadow DOM, seeing how each of these APIs can be used within the context of your Aurelia applications. In this installment, we'll look at the features Aurelia provides around [HTML templates](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) and [custom elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Custom_Elements).
 
 # HTML Templates
-Regardless of which SPA frameworks you use, one of the fundamental requirements involves taking a snippet of HTML (often called a _template_  injecting variable values, and then rendering it to the DOM. The method that I used to use for this back in the BackboneJS days was to create a JavaScript template:
+Regardless of which SPA frameworks you use, one of the fundamental requirements involves taking a snippet of HTML (often called a _template_), injecting variable values, and then rendering it to the DOM. The method that I used to use for this back in the BackboneJS days was to create a JavaScript template:
 
 ```js
 <script type="text/template" id="greeting-template">
