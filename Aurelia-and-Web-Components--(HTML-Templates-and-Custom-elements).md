@@ -62,4 +62,12 @@ You could then use the custom element as follows:
 ```html
 <x-info-card message="basic info card content"></x-info-card>
 ````
+For various reasons (primarily performance), the Aurelia team chose to create a framework specific implementation of custom elements, rather than using the vanilla web components option. Aurelia custom elements are the bedrock of Aurelia's component system. You create them by first implementing a view-model (for example `info-card.js`), which is analogous to the `XInfoCard` class in the vanilla web components example, and then creating the corresponding HTML view template. Instead of needing to implement custom callbacks to watch for attributes changing, Aurelia handles this by convention, as you'll see in the below example:
+
+**info-card.js - the view-model**
+```js
+import {bindable} from 'aurelia-framework'; //import bindable decorator to allow message to be passed down from parent component
+export class InfoCard{
+}
+```
 
