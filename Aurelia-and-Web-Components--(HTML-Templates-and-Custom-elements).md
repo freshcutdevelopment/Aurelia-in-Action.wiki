@@ -90,4 +90,7 @@ You can use the custom element as follows:
 
 This passes the message from a parent component down to the info-card component using one-way data-binding.
 
+Whilst Aurelia doesn't leverage vanilla custom elements under the hood, I think the trade-off is worth it, for the performance gains and elegant development model it allows.
+
+This concludes the overview of how you can use Templates and Custom Elements in Aurelia. In the next post, we'll delve into how to use arguably the most important, and my favourite web component API, the Shadow DOM. 
 
