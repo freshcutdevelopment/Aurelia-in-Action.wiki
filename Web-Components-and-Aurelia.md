@@ -14,5 +14,11 @@ You can use HTML imports by adding a `link rel="import"` tag in the head of your
   </body>
 </html>
 ```
+For example, Google provides a [Google maps Polymer component](https://www.webcomponents.org/element/GoogleWebComponents/google-map) which makes it trivial to add Google maps to your website without the need for an IFrame. All that's required is to include an HTML import statement to load the web component:
+
+```html
+<link rel="import" href="google-map.html">
+```
+This is all well and good, but how does it apply to Aurelia? Like many subsystems within the Aurelia framework, Aurelia's template loading system uses a plugin model. There is a base template loader called `loader` which defines the common template loading interface. Other loaders, including the `text-template-loader`, `aurelia-webpack-loader` and `html-import-template-loader`, each implement this standard interface, as shown in the below diagram:
 
 ![Aurelia template loaders](https://sean-hunter.io/wp-content/uploads/2017/09/aurelia-template-loading.png)
