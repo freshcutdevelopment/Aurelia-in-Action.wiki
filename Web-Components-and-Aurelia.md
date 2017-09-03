@@ -5,8 +5,6 @@ In the last post in this series, we took a journey through some of the web compo
 
 You can use HTML imports by adding a `link rel="import"` tag in the head of your page as shown in the below example where we import an `info-card` component into the page. One of the neat things about HTML imports is that you can include everything that the component needs inside the referenced HTML page. This provides consumers of your component with a straightforward way to bring it into your application:
 
-`<head>`
-  `<link rel="import" href="info-card.html">`
-`</head>`
+<script src="https://gist.github.com/freshcutdevelopment/961ce5c1140a03a7a07cb8092e523153.js"></script>
 
 ![Aurelia template loaders](https://sean-hunter.io/wp-content/uploads/2017/09/aurelia-template-loading.png)
