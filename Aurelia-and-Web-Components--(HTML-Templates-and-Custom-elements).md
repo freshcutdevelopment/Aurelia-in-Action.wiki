@@ -84,6 +84,8 @@ You then need to create the corresponding view file (which as we saw earlier is 
 ```
 You can use the custom element as follows:
 
+**info-card.html - the view**
+
 ```html
     <info-card message.bind="myMessage"></info-card>
 ````
