@@ -84,7 +84,9 @@ You then need to create the corresponding view file (which as we saw earlier is 
 ```
 You can use the custom element as follows:
 
-`<info-card message.bind="myMessage"></info-card>`
+```html
+    <info-card message.bind="myMessage"></info-card>
+````
 
 This passes the message from a parent component down to the info-card component using one-way data-binding.
 
