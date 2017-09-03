@@ -57,6 +57,9 @@ I was first introduced to the idea of custom elements with Angular 1 directives,
       }
     }
 ```
+You could then use the custom element as follows:
 
-
+```html
+<x-info-card message="basic info card content"></x-info-card>
+````
 
