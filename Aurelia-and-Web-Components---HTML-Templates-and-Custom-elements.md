@@ -12,6 +12,27 @@ This template would then be rendered by implementing a Backbone view, which look
 
 [HTML templates](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) provide a standard way of creating snippets of markup that are not rendered when the page is loaded but are instead loaded at run time with JavaScript. These work in much the same way as the _Overloaded JavaScript_ approach but do not have the drawback of increasing the likelihood of developers introducing XSS vulnerabilities into your application. In the below example HTML page I show an `<info-card>` HTML snippet. An important thing to note here is that image in the snippet isn't rendered when the page is loaded. Instead, we need to explicitly create an element for it and load it into the DOM:
 
+```HTML
+<template> 
+  <div class="info-card">
+    <p>Basic info card.</p>
+  </div>
+</template>
+```
+```js
+
+  var clone = document.importNode(t.content, true);
+  tb.appendChild(clone);
+  
+  var clone2 = document.importNode(t.content, true);
+  tb.appendChild(clone2);
+
+} else {
+  // Find another way to add the rows to the table because 
+  // the HTML template element is not supported.
+}
+```
+
 
 
 
