@@ -57,5 +57,6 @@ export function configure(aurelia) {
   aurelia.start().then(a => a.setRoot());
 }
 ```
+If you're interested in learning more about using Polymer components this [great guide on the Aurelia Hub](http://aurelia.io/hub.html#/doc/article/aurelia/framework/latest/integrating-with-polymer/1), which takes you through a step by step process to add Polymer components to an Aurelia project with the aid of the `aurelia-html-import-template-loader`.
 
-https://www.polymer-project.org/blog/2017-08-22-npm-modules
+One caveat to all of this is that the future of HTML imports is uncertain at this point. While Polymer adopted HTML imports whole heartedly, it was pretty much the only mainstream framework to do so. As such, with version 3 of Polymer, Google has announced that they're [now moving towards ES6 modules](https://www.polymer-project.org/blog/2017-08-22-npm-modules) as their preferred approach to template loading instead of HTML imports. Whilst this won't have much of an impact on the Aurelia development story (due to Aurelia's flexible plugin model for loading components) it does mean that it's a space to watch in the near future.
