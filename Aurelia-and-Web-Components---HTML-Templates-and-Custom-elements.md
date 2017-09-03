@@ -29,6 +29,16 @@ After declaring the template element, we need to query it from the DOM `document
    
     bodyElement.appendChild(infoCardInstance);
 ```
+# Using HTML Templates with Aurelia
+Aurelia views are created using HTML templates. When the Aurelia framework loads it parses the template and creates a view instance which it then initializes with data-binding and so on. You can find out more about the Aurelia view initialization process in this great post by [Jeremy Danyow](https://www.danyow.net/) on the [Aurelia Hub](http://aurelia.io/hub.html#/doc/article/aurelia/binding/latest/binding-how-it-works). Aurelia adds templating features such as repeaters, one-way and two-way data-binding, binding behaviors, input validation and so on primarily through the use of custom HTML attributes. This keeps the view syntax as close to standard HTML as possible. The equivalent info card view template in Aurelia might look something like this:
+
+```html
+<template> 
+  <div class="info-card">
+    <p>${textContent}</p> <!-- One way string interpolation binding used to render the text content --> 
+  </div>
+</template>
+```
 
 
 
