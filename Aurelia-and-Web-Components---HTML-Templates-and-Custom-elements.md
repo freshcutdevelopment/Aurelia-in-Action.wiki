@@ -29,17 +29,34 @@ After declaring the template element, we need to query it from the DOM `document
    
     bodyElement.appendChild(infoCardInstance);
 ```
-# Using HTML Templates with Aurelia
+## Using HTML Templates with Aurelia
 Aurelia views are created using HTML templates. When the Aurelia framework loads it parses the template and creates a view instance which it then initializes with data-binding and so on. You can find out more about the Aurelia view initialization process in this great post by [Jeremy Danyow](https://www.danyow.net/) on the [Aurelia Hub](http://aurelia.io/hub.html#/doc/article/aurelia/binding/latest/binding-how-it-works). Aurelia adds templating features such as repeaters, one-way and two-way data-binding, binding behaviors, input validation and so on primarily through the use of custom HTML attributes. This keeps the view syntax as close to standard HTML as possible. The equivalent info card view template in Aurelia might look something like this:
 
 ```html
 <template> 
   <div class="info-card">
-    <p>${textContent}</p> <!-- One way string interpolation binding used to render the text content --> 
+    <p>${message}</p> <!-- One way string interpolation binding used to render the text content --> 
   </div>
 </template>
 ```
+The striking thing about the template syntax in the above example is how close it is to the vanilla web component template we saw earlier.
 
+# Custom elements
+I was first introduced to the idea of custom elements with Angular 1 directives, which provided a way of declaring an HTML snippet (view) and linking it to a backing controller. Since then just about every SPA framework has implemented custom elements in some way shape or form. Custom elements extend the `HTMLElement` class and should be prefixed with an X. To refer back to the `info-card` template from earlier, if we wanted to implement this as a vanilla custom element we'd first need to create an `XInfoCard` class which derived from `HTMLElement`. It's also possible to attributes on a custom element using the `observedAttributes()` method, and respond to changes by  implementing the `attributeChangedCallback` in the custom attribute class:
+
+```js
+    class XInfoCard extends HTMLElement{
+      // Monitor the 'message' attribute for changes.
+      static get observedAttributes() {return ['message']; }
+
+       // Respond to attribute changes.
+       attributeChangedCallback(attr, oldValue, newValue) {
+         if (attr == 'message') {
+           this.textContent = message;
+         }
+      }
+    }
+```
 
 
 
