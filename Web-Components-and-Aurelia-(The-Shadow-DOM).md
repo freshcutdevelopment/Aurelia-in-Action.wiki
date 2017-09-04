@@ -12,3 +12,20 @@ Wouldn't it be nice if we had a way of encapsulating each of the components that
 In fact, we're in luck. The Shadow DOM was introduced to solve these encapsulation problems. It provides a way of encapsulating parts of the DOM (known as DOM subtrees) from the main DOM tree. This allows you to create isolated components that you can drop into a page without worrying about styles or behavior being disrupted by styles or JavaScript included in the main page. 
 
 ## Vanilla Shadow DOM
+You can use the Shadow DOM with the aid of [some polyfills](https://www.webcomponents.org/polyfills) today by using the `element.attachShadow` method. You can see an example of this below, where we query for a `#componentHost` element and then attach a new subtree to it using the `element.innerHtml` method:
+
+```html
+<html>
+  <head></head>
+  <body>
+    <p id="component-host"></p>
+    <script>
+      var shadowElement = document.querySelector('#hostElement')
+        .attachShadow({mode: 'open'});
+
+      shadow.innerHTML = '<span>DOM subtree</span>';
+    </script>
+  </body>
+</html>
+```
+
