@@ -20,7 +20,7 @@ You can use the Shadow DOM with the aid of [some polyfills](https://www.webcompo
   <body>
     <p id="component-host"></p>
     <script>
-      var shadowElement = document.querySelector('#hostElement')
+      var shadowElement = document.querySelector('#component-host')
         .attachShadow({mode: 'open'});
 
       shadow.innerHTML = '<span>DOM subtree</span>';
