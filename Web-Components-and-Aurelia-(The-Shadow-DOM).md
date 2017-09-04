@@ -3,6 +3,6 @@ In this series we explore the Web Component APIs: HTML Imports, Custom elements,
 # The Shadow DOM
 Imagine the following scenario: You've found a third party control you wanted to drop into your page. The documentation for the component displays a nicely laid out control, with a color scheme that would fit perfectly into your application. With a feeling of anticipation, you eagerly install the component with NPM, and include it into your page layout. Problem is, when you re-load the page you realize that that the styles of a different third party library happen to conflict with the component you've just added pushing the margins and padding way off to the side of the site. If that wasn't bad enough, as you start typing into the control you realize that none of the key-down events are registering because that same bad neighbor of a third party control happens to take control of this as-well. 
 
-
+![](https://sean-hunter.io/wp-content/uploads/2017/09/im-sure-it-wasnt-like-that-in-the-docs.jpg)
 
 Wouldn't it be nice if we had a way of encapsulating each of the components that we included so that we had a predictable result when including them on your page? Further, if you put yourself in the shoes of the component author, wouldn't it be nice if you could publish that component without facing the inevitable barrage of Github issues reporting the weird and wonderful ways that developers have found to break your beautiful component with the `!important` directives littered throughout their 10-year-old CMS? 
