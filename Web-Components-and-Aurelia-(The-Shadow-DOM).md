@@ -28,4 +28,31 @@ You can use the Shadow DOM with the aid of [some polyfills](https://www.webcompo
   </body>
 </html>
 ```
+If we take this one step further and mix this with custom elements (which we saw in the previous post in this series):
 
+```html
+    <template> 
+       <div class="info-card">
+         <p>${message}</p> <!-- One way string interpolation binding used to render the text content --> 
+      </div>
+    </template>
+
+    <script>
+
+        let infoCard         = document.querySelector('#info-card');
+        let infoCardInstance = document.importNode(infoCard.content, true);
+      
+        var XInfoCard = Object.create(HTMLElement.prototype);
+             XInfoCard.createdCallback = function(){
+    
+             var root = this.createShadowRoot(); //create a new shadow root
+             root.appendChild(infoCardInstance); //append the cloned template to the ShadowRoot
+        };
+
+       var infoCard = document.registerElement('x-info-card',{
+            prototype:XInfoCard
+       }); //register custom element
+</script>
+
+<x-info-card message="hello world!"></x-info-card>
+```
