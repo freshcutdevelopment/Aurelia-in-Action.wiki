@@ -8,3 +8,7 @@ Imagine the following scenario: You've found a third party control you wanted to
 Wouldn't it be nice if we had a way of encapsulating each of the components that we included so that we had a predictable result when including them on your page? Further, if you put yourself in the shoes of the component author, wouldn't it be nice if you could publish that component without facing the inevitable barrage of Github issues reporting the weird and wonderful ways that developers have found to break your beautiful component with the `!important` directives littered throughout their 10-year-old CMS? 
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/what-would-you-say-if-i-told-you-you-could-control-your-own-dom.jpg)
+
+In fact, we're in luck. The Shadow DOM was introduced to solve these encapsulation problems. It provides a way of encapsulating parts of the DOM (known as DOM subtrees) from the main DOM tree. This allows you to create isolated components that you can drop into a page without worrying about styles or behavior being disrupted by styles or JavaScript included in the main page. 
+
+## Vanilla Shadow DOM
