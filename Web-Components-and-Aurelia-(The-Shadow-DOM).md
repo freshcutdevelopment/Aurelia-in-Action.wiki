@@ -31,28 +31,30 @@ You can use the Shadow DOM with the aid of [some polyfills](https://www.webcompo
 If we take this one step further and mix this with custom elements (which we saw in the previous post in this series):
 
 ```html
-    <template> 
-       <div class="info-card">
-         <p>${message}</p> <!-- One way string interpolation binding used to render the text content --> 
-      </div>
+    <template id="info-card">
     </template>
-
     <script>
 
-        let infoCard         = document.querySelector('#info-card');
-        let infoCardInstance = document.importNode(infoCard.content, true);
-      
-        var XInfoCard = Object.create(HTMLElement.prototype);
-             XInfoCard.createdCallback = function(){
-    
-             var root = this.createShadowRoot(); //create a new shadow root
-             root.appendChild(infoCardInstance); //append the cloned template to the ShadowRoot
-        };
+        class XInfoCard extends HTMLElement {
+            // Monitor the 'message' attribute for changes.
+            static get observedAttributes() { return ['message']; }
 
-       var infoCard = document.registerElement('x-info-card',{
-            prototype:XInfoCard
-       }); //register custom element
-</script>
+            // Respond to attribute changes.
+            attributeChangedCallback(attr, oldValue, newValue) {
+                if (attr == 'message') {
+                    this.textContent = newValue;
+                }
+            }
+            createdCallback(){
+                let infoCard = document.querySelector('#info-card');
+                let infoCardInstance = document.importNode(infoCard.content, true);
+                var root = this.createShadowRoot(); //create a new shadow root
+                root.appendChild(infoCardInstance); //append the cloned template to the ShadowRoot
+            };
+        }
 
-<x-info-card message="hello world!"></x-info-card>
+        customElements.define('x-info-card', XInfoCard);
+    </script>
+
+    <x-info-card message="hello world!"></x-info-card>
 ```
