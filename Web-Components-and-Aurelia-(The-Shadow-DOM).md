@@ -62,4 +62,4 @@ If you load this in the browser you'll notice that the custom element content ha
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom.png)
 
-Anything inside the `#root` 
+Anything inside the `#shadowRoot` DOM node is invisible to the light DOM. For example if we attempted to access the  
