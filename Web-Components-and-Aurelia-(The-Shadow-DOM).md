@@ -1,7 +1,7 @@
 In this series we explore the Web Component APIs: HTML Imports, Custom elements, HTML Templates, and the Shadow DOM, seeing how each of these APIs can be used within the context of your Aurelia applications. In this installment, we'll look at the features Aurelia provides, including content projection, DOM encapsulation, and layouts.
 
 # The Shadow DOM
-Imagine the following scenario: You've found a third party control you wanted to drop into your page. The documentation for the component displays a nicely laid out control, with a color scheme that would fit perfectly into your application. With a feeling of anticipation, you eagerly install the component with NPM, and include it into your page layout. Problem is, when you re-load the page you realize that that the styles of a different third party library happen to conflict with the component you've just added, pushing the margins and padding way off to the side of the site. If that wasn't bad enough, as you start typing into the control you realize that none of the key-down events are registering because that same bad neighbor of a third party control happens to take control of this as-well. 
+Imagine the following scenario: You've found a third party control you wanted to drop into your page. The documentation for the component displays a nicely laid out control, with a color scheme that would fit perfectly into your application. With a feeling of anticipation, you eagerly install the component with NPM and include it into your page layout. Problem is, when you re-load the page you realize that that the styles of a different third party library happen to conflict with the component you've just added, pushing the margins and padding way off to the side of the site. If that wasn't bad enough, as you start typing into the control you realize that none of the key-down events are registering because that same bad neighbor of a third party control happens to take control of this as-well. 
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/im-sure-it-wasnt-like-that-in-the-docs.jpg)
 
@@ -65,4 +65,6 @@ If you load this in the browser you'll notice that the custom element content ha
 Anything inside the `#shadowRoot` DOM node is invisible to the light DOM. For example, if we attempted to access the `<p>Hello World</p>` node using jQuery we'd receive an empty node list in response. Also if we applied styles to the `<p>` tag using CSS in the parent document, our `p` tag in the `x-info-card` component would also be protected. Apart from isolation, there is another handy feature of the Shadow DOM called [_slots_](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/slot) which allows you to define a placeholder in your component into which you can inject custom HTML. For example, we could define a `header` and `body` slot in the `x-info-card` template as follows:
 
    <template id="info-card">
+      <slot name="header"><h1>To be replaced with header</h1></slot>
+      <slot name="header"><p>To be replaced with body </p></slot>
    </template>
