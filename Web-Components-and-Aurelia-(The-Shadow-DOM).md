@@ -153,4 +153,4 @@ The thing that I really like about Shadow DOM slots is the fact that they allow 
 ## Using the Shadow DOM with Aurelia
 Aurelia provides four main features that allow you to leverage the Shadow DOM in your projects: CSS `as='scoped'` require option, the `useShadowDOM` decorator, shadow DOM slots, and layouts:
 
-For more 
+For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
