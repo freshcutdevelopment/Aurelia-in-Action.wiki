@@ -58,6 +58,7 @@ If we take this one step further and mix this with custom elements (which we saw
 
     <x-info-card message="hello world!"></x-info-card>
 ```
-If you load this in the browser you'll notice that the custom element content has been injected under a Shadow root note, meaning that the contents is isolated from any styles applied to the light DOM:
+If you load this in the browser you'll notice that the custom element content has been injected under a Shadow root note, meaning that the contents are isolated from any styles applied to the light DOM (the regular DOM outside of the Shadow DOM sub-tree):
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom.png)
+
