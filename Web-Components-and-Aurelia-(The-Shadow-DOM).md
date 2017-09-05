@@ -62,4 +62,5 @@ If you load this in the browser you'll notice that the custom element content ha
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom.png)
 
-Anything inside the `#shadowRoot` DOM node is invisible to the light DOM. For example if we attempted to access the  
+Anything inside the `#shadowRoot` DOM node is invisible to the light DOM. For example if we attempted to access the `<p>Hello World</p>` node using jQuery we'd receive an empty node list in response. Also if we applied styles to the `<p>` tag using CSS in the parent document, our `p` tag in the `x-info-card` component would also be protected. Apart from isolation there is another handy feature of the Shadow DOM called [_slots_](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/slot) which allows you to define a place-holder in your component into which you can inject custom HTML. For example we could define a `header` and `body` slot in the `x-info-card` template as follows:
+
