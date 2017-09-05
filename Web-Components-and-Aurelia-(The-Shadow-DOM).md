@@ -75,7 +75,7 @@ Apart from isolation, there is another handy feature of the Shadow DOM called [_
    </template>
 ```
 
-You can then use these slots, projection your own custom HTML fragments into each slot location. The following example shows how you could inject a `header` and `body` fragment into the:
+You can then use these slots, projection your own custom HTML fragments into each slot location. The following example shows how you could inject a `header` and `body` fragment into the `info-card` custom element:
 
 ```HTML
 <head>
@@ -142,6 +142,7 @@ You can then use these slots, projection your own custom HTML fragments into eac
     </x-info-card>
 </body>
 ```
+With the addition of Shadow DOM slots to our example page, the resulting components now show the HTML fragments that we injected into the `header` and `body` slots. The resulting example looks like this:
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom-slots.png)
 
