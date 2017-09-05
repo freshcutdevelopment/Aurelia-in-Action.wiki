@@ -146,3 +146,4 @@ With the addition of Shadow DOM slots to our example page, the resulting compone
 
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom-slots.png)
 
+The thing that I really like about Shadow DOM slots is the fact that they allow us to create custom elements that behave just like standard HTML elements, where we can add nested HTML below the root custom element node. This is very powerful, as it allows you to create reusable high-level components which you can then compose with more specific components. In the case of our `info-card`, we could potentially create an `image-info-card` which extends the basic info `info-card` but projects image related HTML into the content slots.
