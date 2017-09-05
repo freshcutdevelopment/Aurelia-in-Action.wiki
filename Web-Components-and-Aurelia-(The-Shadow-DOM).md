@@ -28,7 +28,7 @@ You can use the Shadow DOM with the aid of [some polyfills](https://www.webcompo
   </body>
 </html>
 ```
-If we take this one step further and mix this with custom elements (which we saw in the previous post in this series):
+If we take this one step further and mix this with custom elements (which we saw in the previous post in this series), we'll begin by declaring a simple empty info card template `<template id="info-card>`. This template takes a message as input which it will render into the template content. We'll then hook into the `createdCallback` method, attaching the Shadow:
 
 ```html
     <template id="info-card">
