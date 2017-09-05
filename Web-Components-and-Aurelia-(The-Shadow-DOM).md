@@ -67,6 +67,6 @@ Anything inside the `#shadowRoot` DOM node is invisible to the light DOM. For ex
 ```HTML
    <template id="info-card">
       <slot name="header"><h1>To be replaced with header</h1></slot>
-      <slot name="header"><p>To be replaced with body </p></slot>
+      <slot name="body"><p>To be replaced with body </p></slot>
    </template>
 ```
