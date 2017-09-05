@@ -70,3 +70,5 @@ Anything inside the `#shadowRoot` DOM node is invisible to the light DOM. For ex
       <slot name="body"><p>To be replaced with body </p></slot>
    </template>
 ```
+
+![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom-slots.png)
