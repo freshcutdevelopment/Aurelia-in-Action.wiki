@@ -153,4 +153,12 @@ The thing that I really like about Shadow DOM slots is the fact that they allow 
 ## Using the Shadow DOM with Aurelia
 Aurelia provides four main features that allow you to leverage the Shadow DOM in your projects: CSS `as='scoped'` require option, the `useShadowDOM` decorator, shadow DOM slots, and layouts:
 
+### Scoped CSS
+CSS scoping in web components is a hot topic. There generally two requirements for scoped CSS:
+
+- Avoid styles from outside your component been applied to your component
+- Avoid styles from within your component leaking outside your component
+
+The first requirement can be met in Aurelia by decorating your view-model (the JavaScript class that backs your view) using the `@useShadowDOM` decorator. You'll see a demonstration of this soon. The second requirement can be met in two ways. The first way (shown in the below snippet) shows how you could achieve this goal by adding the `as='scoped'` option to your stylesheet's `require` statement. The problem with this approach is that it relies on an API that is currently only supported in Firefox, so the current applications are limited. 
+
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
