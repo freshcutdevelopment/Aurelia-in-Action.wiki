@@ -193,7 +193,7 @@ Aurelia components are created by defining view, view-model pairs where the name
         </div>
     </template>
 </template>
-
+```
 
 **info-card.js (view-model)**
 
