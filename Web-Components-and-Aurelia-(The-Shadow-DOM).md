@@ -207,7 +207,7 @@ export class InfoCard{
 ### Shadow DOM Slots
 Aurelia's Shadow DOM slot syntax is identical to vanilla web components. Where Aurelia has an advantage, however, is that you can also use Aurelia's light-weight data-binding syntax to bind content into the different slots. For example, to bind content into the header and body slots it's a simple matter of using one-way string interpolation binding. For example, in the below sample root `app.html` view file we've used two `info-card` elements, and we're binding the header and body content from the `app.js` view-model values `${card1Header}`. These could just as easily come from a `repeater` if we wanted to render the cards in a list.
 
-** app.html **
+**app.html - view file**
 
 ```html
 <require from='./info-card.html'> <!-- import the info-card component -->
