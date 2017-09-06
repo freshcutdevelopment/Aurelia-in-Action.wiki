@@ -198,11 +198,37 @@ Aurelia components are created by defining view, view-model pairs where the name
 **info-card.js (view-model)**
 
 ```js
-import {useShadowDOM} from 'aurelia-framework';
+import {useShadowDOM} from 'aurelia-framework'; //import the useShadowDOM decorator
 
 @useShadowDOM() //decorator provided by the Aurelia framework to use the Shadow DOM
 export class InfoCard{
 }
+```
+### Shadow DOM Slots
+Aurelia's Shadow DOM slot syntax is identical to vanilla web components. Where Aurelia has an advantage, however, is that you can also use Aurelia's light-weight data-binding syntax to bind content into the different slots. For example, to bind content into the header and body slots it's a simple matter of using one-way string interpolation binding. For example, in the below sample root `app.html` view file we've used two `info-card` elements, and we're binding the header and body content from the `app.js` view-model values `${card1Header}`. These could just as easily come from a `repeater` if we wanted to render the cards in a list.
+
+** app.html **
+
+```html
+<require from='./info-card.html'> <!-- import the info-card component -->
+ <info-card>
+        <span slot="header">
+             <h1>${card1Header}</h1> 
+        </span>
+        <span slot="body">
+             <span>${card1Body}</span>  
+        </span>
+    </info-card>
+
+    <info-card>
+        <span slot="header">
+             <h1>${card2Header}</h1>
+        </span>
+        <span slot="body">
+             <span>${card2Body}</span>
+        </span>
+    </info-card>
+<info-card>
 ```
 
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
