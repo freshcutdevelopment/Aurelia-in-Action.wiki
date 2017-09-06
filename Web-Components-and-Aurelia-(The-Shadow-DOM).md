@@ -193,12 +193,14 @@ Aurelia components are created by defining view, view-model pairs where the name
         </div>
     </template>
 </template>
-```
+
+```js
 **info-card.js (view-model)**
 import {useShadowDOM} from 'aurelia-framework';
 
 @useShadowDOM() //decorator provided by the Aurelia framework to use the Shadow DOM
 export class InfoCard{
 }
+```
 
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
