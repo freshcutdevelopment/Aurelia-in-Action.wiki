@@ -176,6 +176,22 @@ The first requirement can be met in Aurelia by decorating your view-model (the J
 ```
 The second way (and the simplest approach of found to date) for having styles only apply to your component (without the use of a CSS processor like [Postcss](https://github.com/postcss/postcss) is to include the styles inline in your view. This is the approach we'll take in our examples.
 
+### Using the Shadow DOM
+Aurelia components are created by defining view, view-model pairs where the name of the view matches the name of the view-model (JavaScript class). To have an Aurelia component inject it's contents inside a `shadowRoot` node all you need to do is add the `@useShadowDOM` decorator to the view-model class declaration. The view and view-model pair would then look like this:
 
-
+** card-info.html (view)**
+```html
+<template>
+    <-- ** inline styles here ** --> 
+    <template id="info-card">
+        <div class="card-content">
+            <slot name="header">To be replaced with header</slot>
+            <div class="card-body">
+                <slot name="body"><p>To be replaced with body </p></slot>
+            </div>
+        </div>
+    </template>
+</template>
+```
+** card-info.js (view-model )**
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
