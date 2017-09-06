@@ -193,5 +193,6 @@ Aurelia components are created by defining view, view-model pairs where the name
     </template>
 </template>
 ```
-** card-info.js (view-model )**
+**card-info.js (view-model )**
+
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
