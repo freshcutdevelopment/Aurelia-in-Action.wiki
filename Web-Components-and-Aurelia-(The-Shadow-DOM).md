@@ -194,8 +194,10 @@ Aurelia components are created by defining view, view-model pairs where the name
     </template>
 </template>
 
-```js
+
 **info-card.js (view-model)**
+
+```js
 import {useShadowDOM} from 'aurelia-framework';
 
 @useShadowDOM() //decorator provided by the Aurelia framework to use the Shadow DOM
