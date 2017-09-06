@@ -177,9 +177,10 @@ The first requirement can be met in Aurelia by decorating your view-model (the J
 The second way (and the simplest approach of found to date) for having styles only apply to your component (without the use of a CSS processor like [Postcss](https://github.com/postcss/postcss) is to include the styles inline in your view. This is the approach we'll take in our examples.
 
 ### Using the Shadow DOM
-Aurelia components are created by defining view, view-model pairs where the name of the view matches the name of the view-model (JavaScript class). To have an Aurelia component inject it's contents inside a `shadowRoot` node all you need to do is add the `@useShadowDOM` decorator to the view-model class declaration. The view and view-model pair would then look like this:
+Aurelia components are created by defining view, view-model pairs where the name of the view matches the name of the view-model (JavaScript class). To have an Aurelia component inject it contents inside a `shadowRoot` node all you need to do is add the `@useShadowDOM` decorator to the view-model class declaration. The view and view-model pair can be created as shown in the below code samples. What's striking here is that the HTML template in this case is exactly the same with Aurelia as with vanilla web components. The view-model is also very close, but with some neat improvements to the JavaScript API to make it terser:
 
-** card-info.html (view)**
+**info-card.html (view)**
+
 ```html
 <template>
     <-- ** inline styles here ** --> 
@@ -193,6 +194,11 @@ Aurelia components are created by defining view, view-model pairs where the name
     </template>
 </template>
 ```
-**card-info.js (view-model )**
+**info-card.js (view-model)**
+import {useShadowDOM} from 'aurelia-framework';
+
+@useShadowDOM() //decorator provided by the Aurelia framework to use the Shadow DOM
+export class InfoCard{
+}
 
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
