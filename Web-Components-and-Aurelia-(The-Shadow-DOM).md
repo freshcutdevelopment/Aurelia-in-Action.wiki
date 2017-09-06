@@ -156,9 +156,26 @@ Aurelia provides four main features that allow you to leverage the Shadow DOM in
 ### Scoped CSS
 CSS scoping in web components is a hot topic. There generally two requirements for scoped CSS:
 
-- Avoid styles from outside your component been applied to your component
+- Avoid styles from outside your component being applied to your component
 - Avoid styles from within your component leaking outside your component
 
 The first requirement can be met in Aurelia by decorating your view-model (the JavaScript class that backs your view) using the `@useShadowDOM` decorator. You'll see a demonstration of this soon. The second requirement can be met in two ways. The first way (shown in the below snippet) shows how you could achieve this goal by adding the `as='scoped'` option to your stylesheet's `require` statement. The problem with this approach is that it relies on an API that is currently only supported in Firefox, so the current applications are limited. 
+
+```html
+<template>
+  <require from="./card-styles.css" as="scoped"></require> //only works in Firefox at the time of writing
+    <template id="info-card">
+        <div class="card-content">
+            <slot name="header">To be replaced with header</slot>
+            <div class="card-body">
+                <slot name="body"><p>To be replaced with body </p></slot>
+            </div>
+        </div>
+    </template>
+</template>
+```
+The second way (and the simplest approach of found to date) for having styles only apply to your component (without the use of a CSS processor like [Postcss](https://github.com/postcss/postcss) is to include the styles inline in your view. This is the approach we'll take in our examples.
+
+
 
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
