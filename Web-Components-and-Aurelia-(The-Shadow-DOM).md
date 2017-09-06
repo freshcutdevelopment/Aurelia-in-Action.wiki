@@ -232,3 +232,9 @@ Aurelia's Shadow DOM slot syntax is identical to vanilla web components. Where A
 ```
 
 For more information on the specifics of using DOM slots with Aurelia, I'd recommend checking out this great post by a fellow Australian Aurelia developer Dwayne Charrington https://ilikekillnerds.com/2017/07/checking-view-slot-defined-aurelia.  
+
+### Layouts
+[Layouts](http://aurelia.io/hub.html#/doc/article/aurelia/router/latest/router-configuration/10) allow you to define multiple top-level pages into which views in your application can be rendered. This allows you to lay out your user interface the way that best fits each page in your application. Within a layout, you can define swappable areas using Shadow DOM slots. A neat use case for layouts is to define a separate layout for a login page (which doesn't necessarily need a navigation menu) than they layout you'd use for the main page which would include the nav bar and so on. Layouts are kind of a big topic, so we'll cover them in a later blog post instead.
+
+That just about wraps up the basics of using the Shadow DOM with Aurelia. In the next installment in this series we'll create a Bootstrap 4 `info-card` component with Aurelia which uses the Shadow DOM to project custom HTML fragments into different card areas. Stay tuned!
+
