@@ -22,20 +22,64 @@ Traditionally, objects in a system are responsible for managing their own depend
 
 Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have a the the `app` component wants to show greetings. To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
 
-**app.js**
+**app.js - (main app view-model)**
 
 ```js
 export class App{
 }
 ```
 
-**app.html**
+**app.html - (main app view)**
+
+The view will require a greeter component, which it'll then use to render greetings to the page.
 
 ```html
 <template>
   <require from="./greeter"></require>
+  <greeter></greeter>
 </template>
 ```
+
+Lifting the lid of the greeter component and looking down another level, we'll see that the greeter component as an external dependency (the `GreeterService` class) which is actually responsible for retrieving the greeting to show to the user. 
+
+**greeter.js**
+import {GreeterService} from './services/greeter-service.js';
+export class Greeter{
+  constructor(greeterService){
+    this.greeterService = greeterService;
+  }
+  attached(){ //called when the greeter component is attached to the DOM
+    this.greetings = this.greeterService.loadGreetings();
+  }
+}
+
+This greeter view-model would have a corresponding view `greeter.html` which simply renders the greetings to a list:
+
+**greeter.html**
+```html
+ <template>
+    <h2>Greetings</h2>
+    <hr/>
+    <ul>
+       <li repeat.for="greeting of greetings"> <!-- loop over each greeting, rendering an li -->
+           ${greeting} <!-- render the greeting using one-way binding -->
+       </li>
+    </ul>
+ </template>
+```
+
+The `greeting` component uses a class called `GreetingService` to actually load the greetings, so let's take a quick look at that to get the full picture:
+
+** greeting.js - (service class) **
+```js
+export class GreetingService{
+   loadGreetings(){
+    return ['Hello', 'Welcome', 'Good tidings', 'Good morning'];
+  }
+ }
+}
+```
+
 
 ## Event Aggregator
 > An Event Aggregator acts as a single source of events for many objects. It registers for all the events of the many objects allowing clients to register with just the aggregator.
