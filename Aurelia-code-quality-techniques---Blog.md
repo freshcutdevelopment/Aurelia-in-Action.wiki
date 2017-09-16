@@ -22,6 +22,21 @@ Traditionally, objects in a system are responsible for managing their own depend
 
 Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have a the the `app` component wants to show greetings. To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
 
+**app.js**
+
+```js
+export class App{
+}
+```
+
+**app.html**
+
+```html
+<template>
+  <require from="./greeter"></require>
+</template>
+```
+
 ## Event Aggregator
 > An Event Aggregator acts as a single source of events for many objects. It registers for all the events of the many objects allowing clients to register with just the aggregator.
 -- Martin Fowler
