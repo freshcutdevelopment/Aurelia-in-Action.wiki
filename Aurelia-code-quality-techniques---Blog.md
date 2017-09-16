@@ -20,11 +20,7 @@ This approach gives you the maximum flexibility. You still have the option of ha
 
 Traditionally, objects in a system are responsible for managing their own dependencies. This can become challenging as the application grows in scale, increasing the complexity of the relationships between these objects.  Dependency injection simplifies this problem by moving the responsibility of creating objects away from the objects themselves and placing it in the hands of the dependency injection (DI) framework. This transition of responsibility is known as Inversion of Control (IoC). Typically, in an application using DI, an object declares which dependencies it requires (often as constructor parameters), and the DI framework provides the relevant implementation of these dependencies at run-time. 
 
-Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have the `app` component wants to show greetings. In this case, a possible implementation is to have the child `greeter` component notify the `app` component via the `EventAggregator` each time a greeting is add as shown in the below diagram . 
-
-![Event Aggregator](https://sean-hunter.io/wp-content/uploads/2017/09/event-aggregator.png)
-
-To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
+Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have the `app` component wants to show greetings. To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
 
 **app.js - (main app view-model)**
 
@@ -107,6 +103,8 @@ How different does this use case sound from the component hierarchy present in A
 
 ### The Aurelia Event Aggregator
 To use the Aurelia event aggregator you simply import the `EventAggregator` class from the `aurelia-event-aggregator` package. If you're using the [Aurelia CLI](http://aurelia.io/hub.html#/doc/article/aurelia/framework/latest/the-aurelia-cli/1) as your project creation tool then this should be installed by default, if not then you can install this package using npm (`npm install aurelia-event-aggregator`). Once you've imported the event aggregator into a class in your application (typically a view-model) you can inject it using DI (which provides you with a shared instance). To demonstrate I've added the `EventAggregator` to the `greeter` view-model, to publish a `greeting` event whenever a user adds a new greeting to the list.
+
+![Event Aggregator](https://sean-hunter.io/wp-content/uploads/2017/09/event-aggregator.png)
 
 The `EventAggregator` class has three methods: `publish`, `subscribe` and `subscribeOnce`. To begin with, we'll use the `publish` method, which we'll pass the name of the event `greeting-added` and the data to be passed along with the event (the greeting). The name of the event is often described as a channel, because any event publisher publishing events with this name, will be passed through the Event Aggregator to any subscribers that are listening for events with this name, creating a virtual channel between the event publishers and subscribers.
 
