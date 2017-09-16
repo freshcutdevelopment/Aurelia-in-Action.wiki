@@ -40,12 +40,15 @@ The view will require a greeter component, which it'll then use to render greeti
 </template>
 ```
 
-Lifting the lid of the greeter component and looking down another level, we'll see that the greeter component as an external dependency (the `GreeterService` class) which is actually responsible for retrieving the greeting to show to the user. 
+Lifting the lid of the `greeter` component and looking down another level, we'll see that the `greeter` component as an external dependency (the `GreeterService` class) which is actually responsible for retrieving the greeting to show to the user. In this case, the Aurelia framework will ask the DI container for an instance of the `GreeterService` class and inject it into the `Greeter` constructor. All injected instances in Aurelia are singleton by default within a given container where each component (such as a custom element or attribute) has its own container. It’s possible to override this convention if needed.
 
 **greeter.js**
 
 ```js
+import {inject} from 'aurelia-framework';
 import {GreeterService} from './services/greeter-service.js';
+
+@inject(GreeterService)
 export class Greeter{
   constructor(greeterService){
     this.greeterService = greeterService;
