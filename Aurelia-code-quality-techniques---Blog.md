@@ -200,8 +200,9 @@ The Aurelia framework consists of a small, light-weight core. Each framework fea
 * The [binding](https://github.com/aurelia/binding) library, which implements Aurelia's powerful data-binding system.
 * The [template engine](https://github.com/aurelia/templating) which supports custom elements, data-binding, view-slots, attached behaviors and more.
 * The [dependency injection](https://github.com/aurelia/dependency-injection) package, which provides an extensible DI container for JavaScript (which can work independently of the Aurelia framework.
-* and much [more](https://github.com/aurelia).. 
+* and much [more](https://github.com/aurelia).
 
 This means you can start an Aurelia project with the minimal set of packages (such as binding and templating), and bring in more as an when you need them. This has two major benefits. It keeps the framework footprint as small as possible, while at the same time making it easier for new team members to hit the ground running.
 
-
+## In summary
+The Aurelia framework uses a number of techniques to encourage good code quality. Far from hindering development speed, these techniques (or framework design choices) actually improve development speed, by reducing boilerplate code, and adding simple patterns to solve common problems like dependency management and inter-component communication. 
