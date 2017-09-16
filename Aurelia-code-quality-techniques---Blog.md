@@ -101,6 +101,8 @@ To find out more about how Aurelia's dependency injection system works, I'd reco
 The Event Aggregator pattern is great for when you have a complex graph of objects that need to communicate with each other. Instead of each object needing a reference to every other object in the graph, you can centralize these connections in the Event Aggregator object, greatly reducing the level of coupling in the system. 
 How different does this use case sound from the component hierarchy present in Aurelia applications? Not much at all really, and hence it’s also a great solution for reducing coupling between components. In fact, the Aurelia core team had this idea and implemented this pattern in a framework module called the `aurelia-event-aggregator`. 
 
+### The Aurelia Event Aggregator
+To use the Aurelia event aggregator you simply import the `EventAggregator` class from the `aurelia-event-aggregator` package. If you're using the Aurelia CLI as your project creation tool then this should be installed by default, if not then you can install this package using npm (`npm install aurelia-event-aggregator`). 
 
 ## Convention over Configuration
 > Convention over configuration (also known as coding by convention) is a software design paradigm used by software frameworks that attempt to decrease the number of decisions that a developer using the framework is required to make without necessarily losing flexibility.
