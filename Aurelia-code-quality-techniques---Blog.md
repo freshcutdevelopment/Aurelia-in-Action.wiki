@@ -70,7 +70,8 @@ This greeter view-model would have a corresponding view `greeter.html` which sim
 
 The `greeting` component uses a class called `GreetingService` to actually load the greetings, so let's take a quick look at that to get the full picture:
 
-** greeting.js - (service class) **
+** greeting.js - (service class) 
+
 ```js
 export class GreetingService{
    loadGreetings(){
