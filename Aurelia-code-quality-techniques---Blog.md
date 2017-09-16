@@ -108,15 +108,21 @@ To use the Aurelia event aggregator you simply import the `EventAggregator` clas
 
 ```js
 import {inject} from 'aurelia-framework';
+import {EventAggregator} from 'aurelia-event-aggregator'; //import the EventAggregator class
 import {GreeterService} from './services/greeter-service.js';
 
-@inject(GreeterService)
+@inject(GreeterService, EventAggregator)
 export class Greeter{
-  constructor(greeterService){
+  constructor(greeterService, eventAggregator){
     this.greeterService = greeterService;
+    this.eventAggregator = eventAggregator;
   }
   attached(){ //called when the greeter component is attached to the DOM
     this.greetings = this.greeterService.loadGreetings();
+  }
+  addGreeting(){
+    this.greetings.add(this.greeting); //add a new greeting to the list
+    this.eventAggregator.publish(`greeting-added`, this.greeting);
   }
 }
 ```
