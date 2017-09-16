@@ -31,7 +31,7 @@ export class App{
 
 **app.html - (main app view)**
 
-The view will require a greeter component, which it'll then use to render greetings to the page.
+The view will require a `greeter` component, which it'll then use to render greetings to the page.
 
 ```html
 <template>
@@ -87,6 +87,11 @@ export class GreetingService{
  }
 }
 ```
+There are some major benefits of managing dependencies in this way including but not limited to the following:
+* Testability: It's easier to swap out the implementation of the `greeter` service (which may, for example, be doing an HTTP call with a mock implementation of this service to quick and easy testing.
+* Another random example of where I've found the Aurelia dependency injection system is managing shared services like the Aurelia fetch client module (a simple but powerful abstraction over the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API). By injecting this service into classes via the DI container it's possible to configure common settings such as the base URL of the Web API and default headers that should be sent with each HTTP request in the `app` module once rather than configuring them separately in each service class.
+
+To find out more about how Aurelia's dependency injection system works, I'd recommend checking out [this great page](http://aurelia.io/hub.html#/doc/article/aurelia/dependency-injection/latest/dependency-injection-basics) on the Aurelia docs authored by the Aurelia framework instigator [Rob Eisenberg](http://robeisenberg.com/) himself.
 
 
 ## Event Aggregator
