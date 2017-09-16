@@ -1,0 +1,37 @@
+Let's start with a fact: You can write bad code in good frameworks and bad code in good frameworks. But, frameworks can do things to encourage certain styles of development that lead to better code quality. Some great examples of this are <a href="https://developer.telerik.com/topics/web-development/introduction-observables-angular-developers/">Angular's adoption of RxJS</a> to populate the UI with data asynchronously, or the UI state management patterns introduced by React and <a href="http://redux.js.org/docs/introduction/">Redux </a> which are now  starting to filter into other frameworks. Many of the design choices made by the Aurelia core team when building framework help developers fall into the <a href="https://blogs.msdn.microsoft.com/brada/2003/10/02/the-pit-of-success/">pit of success </a>(a term coined by Rico Mariani in relation to language design). The techniques that I'll cover in this post include <a href="https://en.wikipedia.org/wiki/Separation_of_concerns">Separation of Concerns</a>, <a href="https://martinfowler.com/articles/injection.html">Dependency Injection & IOC</a>, the <a href="https://martinfowler.com/eaaDev/EventAggregator.html">Event Aggregator</a>, <a href="https://en.wikipedia.org/wiki/Convention_over_configuration">Convention over Configuration</a>, and <a href="https://martinfowler.com/bliki/Yagni.html">YAGI (You ain't gonna need it)</a>. Combine these techniques, and what you end up with is a framework that promotes the code quality attributes like reusability, testability and so on we all want to see in our applications. 
+
+## Separation of Concerns 
+>In computer science, separation of concerns (SoC) is a design principle for separating a computer program into distinct sections, such that each section addresses a separate concern.
+-- Wikipedia
+
+The concept of separation of concerns between your HTML file (which provides the structure of the page), your CSS file (which determines how the page looks), and your JavaScript (which determines how the page behaves has been around in Web development for some time. The idea is that by splitting out these concerns and managing them separately, you should be able to work on any of these independently of the other. It also means that team members with the relevant skill set should be able to work on one piece of the picture without needing to know the in-depth details about the other pieces. For example, a developer should be able to put together the basic HTML structure and JavaScript behavior to then be styled by a team member with more of a focus on User Experience or Design. 
+
+Aurelia’s opinion on this is that that this concept of separation of concerns is no less important in the world of SPA development than it is in a more traditional server-centric web development approach. Aurelia achieves this by having a clearly defined view (an HTML template) and view-model (a JavaScript/Typescript file) as seen below. 
+
+<img src="https://sean-hunter.io/wp-content/uploads/2017/09/seperation-of-concerns.png" alt="Seperation of concerns in Aurelia " />
+
+Building components in this way allows you to easily test the JavaScript view-model. Since it contains most (if not all) of the logic for the component you only have one place to test. Typically Aurelia view templates are kept clean and simple and can be covered with an end to end test instead. The HTML is then also easier to reason about and style, since it's basically just a regular HTML file.
+
+This approach gives you the maximum flexibility. You still have the option of having one person manage an entire vertical slice of the application - JavaScript, HTML, and CSS - but you also have the option of splitting these out if that’s the way you’d prefer to work within your team or company.
+
+## Dependency Injection / IoC
+> In software engineering, dependency injection is a technique whereby one object supplies the dependencies of another object
+-- Wikipedia
+
+Traditionally, objects in a system are responsible for managing their own dependencies. This can become challenging as the application grows in scale, increasing the complexity of the relationships between these objects.  Dependency injection simplifies this problem by moving the responsibility of creating objects away from the objects themselves and placing it in the hands of the dependency injection (DI) framework. This transition of responsibility is known as Inversion of Control (IoC). Typically, in an application using DI, an object declares which dependencies it requires (often as constructor parameters), and the DI framework provides the relevant implementation of these dependencies at run-time. 
+
+Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have a the the `app` component wants to show greetings. To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
+
+## Event Aggregator
+> An Event Aggregator acts as a single source of events for many objects. It registers for all the events of the many objects allowing clients to register with just the aggregator.
+-- Martin Fowler
+
+## Convention over Configuration
+> Convention over configuration (also known as coding by convention) is a software design paradigm used by software frameworks that attempt to decrease the number of decisions that a developer using the framework is required to make without necessarily losing flexibility.
+-- Wikepedia
+
+## YAGNI (You ain't gonna need it)
+
+>Yagni originally is an acronym that stands for "You Aren't Gonna Need It". It is a mantra from ExtremeProgramming that's often used generally in agile software teams. 
+>It's a statement that some capability we presume our software needs in the future should not be built now because "you aren't gonna need it".
+-- Martin Fowler 
