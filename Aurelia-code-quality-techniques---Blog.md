@@ -43,6 +43,8 @@ The view will require a greeter component, which it'll then use to render greeti
 Lifting the lid of the greeter component and looking down another level, we'll see that the greeter component as an external dependency (the `GreeterService` class) which is actually responsible for retrieving the greeting to show to the user. 
 
 **greeter.js**
+
+```js
 import {GreeterService} from './services/greeter-service.js';
 export class Greeter{
   constructor(greeterService){
@@ -52,10 +54,12 @@ export class Greeter{
     this.greetings = this.greeterService.loadGreetings();
   }
 }
+```
 
 This greeter view-model would have a corresponding view `greeter.html` which simply renders the greetings to a list:
 
 **greeter.html**
+
 ```html
  <template>
     <h2>Greetings</h2>
@@ -70,7 +74,7 @@ This greeter view-model would have a corresponding view `greeter.html` which sim
 
 The `greeting` component uses a class called `GreetingService` to actually load the greetings, so let's take a quick look at that to get the full picture:
 
-** greeting.js - (service class) 
+**greeting.js - (service class) **
 
 ```js
 export class GreetingService{
