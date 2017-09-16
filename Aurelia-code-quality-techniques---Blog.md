@@ -102,7 +102,9 @@ The Event Aggregator pattern is great for when you have a complex graph of objec
 How different does this use case sound from the component hierarchy present in Aurelia applications? Not much at all really, and hence it’s also a great solution for reducing coupling between components. In fact, the Aurelia core team had this idea and implemented this pattern in a framework module called the `aurelia-event-aggregator`. 
 
 ### The Aurelia Event Aggregator
-To use the Aurelia event aggregator you simply import the `EventAggregator` class from the `aurelia-event-aggregator` package. If you're using the [Aurelia CLI](http://aurelia.io/hub.html#/doc/article/aurelia/framework/latest/the-aurelia-cli/1) as your project creation tool then this should be installed by default, if not then you can install this package using npm (`npm install aurelia-event-aggregator`). Once you've imported the event aggregator into a class in your application (typically a view-model) you can inject it using DI (which provides you with a shared instance). To demonstrate I've added the `EventAggregator` to the `greeter` view-model, to publish a `greeting` event whenever a user adds a new greeting to the list:
+To use the Aurelia event aggregator you simply import the `EventAggregator` class from the `aurelia-event-aggregator` package. If you're using the [Aurelia CLI](http://aurelia.io/hub.html#/doc/article/aurelia/framework/latest/the-aurelia-cli/1) as your project creation tool then this should be installed by default, if not then you can install this package using npm (`npm install aurelia-event-aggregator`). Once you've imported the event aggregator into a class in your application (typically a view-model) you can inject it using DI (which provides you with a shared instance). To demonstrate I've added the `EventAggregator` to the `greeter` view-model, to publish a `greeting` event whenever a user adds a new greeting to the list.
+
+The `EventAggregator` class has three methods: `publish`, `subscribe` and `subscribeOnce`. To begin with, we'll use the `publish` method, which we'll pass the name of the event `greeting-added` and the data to be passed along with the event (the greeting). The name of the event is often described as a channel, because any event publisher publishing events with this name, will be passed through the Event Aggregator to any subscribers that are listening for events with this name, creating a virtual channel between the event publishers and subscribers.
 
 **greeter.js**
 
@@ -142,8 +144,6 @@ This greeter view-model would have a corresponding view `greeter.html` which sim
     </ul>
  </template>
 ```
-
-The `EventAggregator` class has 
 
 ## Convention over Configuration
 > Convention over configuration (also known as coding by convention) is a software design paradigm used by software frameworks that attempt to decrease the number of decisions that a developer using the framework is required to make without necessarily losing flexibility.
