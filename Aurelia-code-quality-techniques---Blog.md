@@ -20,7 +20,11 @@ This approach gives you the maximum flexibility. You still have the option of ha
 
 Traditionally, objects in a system are responsible for managing their own dependencies. This can become challenging as the application grows in scale, increasing the complexity of the relationships between these objects.  Dependency injection simplifies this problem by moving the responsibility of creating objects away from the objects themselves and placing it in the hands of the dependency injection (DI) framework. This transition of responsibility is known as Inversion of Control (IoC). Typically, in an application using DI, an object declares which dependencies it requires (often as constructor parameters), and the DI framework provides the relevant implementation of these dependencies at run-time. 
 
-Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have a the the `app` component wants to show greetings. To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
+Aurelia uses Dependency Injection to simplify the way that components receive their dependencies. The simplest example of this is a JavaScript service class. Imagine the case where we have the `app` component wants to show greetings. In this case, a possible implementation is to have the child `greeter` component notify the `app` component via the `EventAggregator` each time a greeting is add as shown in the below diagram . 
+
+![Event Aggregator](https://sean-hunter.io/wp-content/uploads/2017/09/event-aggregator.png)
+
+To do this it brings in the greetings child-component using a `require` statement, as shown in the below example:
 
 **app.js - (main app view-model)**
 
