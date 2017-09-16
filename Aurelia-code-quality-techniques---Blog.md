@@ -156,7 +156,7 @@ To make use of these messages published on the `EventAggregator` you need to use
 
 ```js 
 import {EventAggregator} from 'aurelia-event-aggregator';
-import {inject} from 'aurelia-framework;
+import {inject} from 'aurelia-framework';
 
 @inject(EventAggregator)
 export class App{
