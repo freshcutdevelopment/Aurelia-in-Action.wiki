@@ -178,7 +178,7 @@ export class App{
   }
 }
 ```
-To read more about the Aurelia Event Aggregator, I'd recommend the article on the Aurelia Hub, and also just reading through the source code of the module itself. Like much of the Aurelia source code this module is simple, well structured, and easy to understand.
+To read more about the Aurelia Event Aggregator, I'd recommend the article on the [Aurelia Hub](http://aurelia.io/hub.html#/doc/api/aurelia/event-aggregator/latest/class/EventAggregator), and also just reading through [the source code of the module itself](https://github.com/aurelia/event-aggregator). Like much of the Aurelia source code this module is simple, well structured, and easy to understand.
 
 ## Convention over Configuration
 > Convention over configuration (also known as coding by convention) is a software design paradigm used by software frameworks that attempt to decrease the number of decisions that a developer using the framework is required to make without necessarily losing flexibility.
