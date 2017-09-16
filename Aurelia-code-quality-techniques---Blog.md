@@ -89,7 +89,7 @@ export class GreetingService{
 ```
 There are some major benefits of managing dependencies in this way including but not limited to the following:
 * Testability: It's easier to swap out the implementation of the `greeter` service (which may, for example, be doing an HTTP call with a mock implementation of this service to quick and easy testing.
-* Another random example of where I've found the Aurelia dependency injection system is managing shared services like the Aurelia fetch client module (a simple but powerful abstraction over the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)). By injecting this service into classes via the DI container it's possible to configure common settings such as the base URL of the Web API and default headers that should be sent with each HTTP request in the `app` module once rather than configuring them separately in each service class.
+* Another example of where I've found the Aurelia dependency injection system to be particularly useful is managing shared services like the Aurelia fetch client module (a simple but powerful abstraction over the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)). By injecting this service into classes via the DI container it's possible to configure common settings such as the base URL of the Web API and default headers that should be sent with each HTTP request in the `app` module once rather than configuring them separately in each service class.
 
 To find out more about how Aurelia's dependency injection system works, I'd recommend checking out [this great page](http://aurelia.io/hub.html#/doc/article/aurelia/dependency-injection/latest/dependency-injection-basics) on the Aurelia docs authored by the Aurelia framework instigator [Rob Eisenberg](http://robeisenberg.com/) himself.
 
@@ -189,8 +189,17 @@ One aspect of Aurelia that differentiates it from similar frameworks is its use 
 * **Databinding**. Conventions are used extensively throughout Aurelia's binding system. For example in the `greeter` component we used an input to allow the user to enter new greetings: `<input value.bind="greeting"></input>`. You'll notice that we didn't need to specify that this should be a two-way binding. By default, Aurelia has determined that this should be a two-way binding because we attached the binding expression to an `input` element. You can override these conventions if you need to. For example, if we for some reason wanted a one-way input binding we could use `<input value.one-way="greeting"></input>`. In that case, the value would be rendered into the input from the view-model, but no changes in the input would be reflected back into the view-model.
 * **Custom attributes**. Custom attributes allow you to create custom HTML attributes to augment the behavior of DOM elements. The convention for custom attribute class names is ${Name}CustomAttribute, which is then converted to kebab-case for use in HTML. For example, to add the ability to attach a tooltip to any HTML element, we could create a class `TooltipCustomAttribute`, which would have a name `tooltip` in the view (used like `<button tooltip></button>`. When you attach this attribute to an element in your view you instruct Aurelia to create a new instance of the class for the `TooltipCustomAttribute`. Again, this is handled for you via naming conventions so to avoid you needing to specify these mappings explicitly.
 
-## YAGNI (You ain't gonna need it)
+## Modular approach
 
->Yagni originally is an acronym that stands for "You Aren't Gonna Need It". It is a mantra from ExtremeProgramming that's often used generally in agile software teams. 
->It's a statement that some capability we presume our software needs in the future should not be built now because "you aren't gonna need it".
--- Martin Fowler 
+>Modular programming is a software design technique that emphasizes separating the functionality of a program into independent, interchangeable modules, such that each contains everything necessary to execute only one aspect of the desired functionality.
+-- Wikipedia
+
+The Aurelia framework consists of a small, light-weight core. Each framework feature is then provided by a small well-defined module. Some of the modules include:
+* The [binding](https://github.com/aurelia/binding) library, which implements Aurelia's powerful data-binding system.
+* The [template engine](https://github.com/aurelia/templating) which supports custom elements, data-binding, view-slots, attached behaviors and more.
+* The [dependency injection](https://github.com/aurelia/dependency-injection) package, which provides an extensible DI container for JavaScript (which can work independently of the Aurelia framework.
+* and much [more](https://github.com/aurelia).. 
+
+This means you can start an Aurelia project with the minimal set of packages (such as binding and templating), and bring in more as an when you need them. This has two major benefits. It keeps the framework footprint as small as possible, while at the same time making it easier for new team members to hit the ground running.
+
+
