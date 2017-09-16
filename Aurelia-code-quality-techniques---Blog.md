@@ -129,7 +129,7 @@ export class Greeter{
 }
 ```
 
-This greeter view-model would have a corresponding view `greeter.html` which simply renders the greetings to a list:
+For completeness, the view changes required to add greetings are as follows:
 
 **greeter.html**
 
@@ -138,12 +138,47 @@ This greeter view-model would have a corresponding view `greeter.html` which sim
     <h2>Greetings</h2>
     <hr/>
     <ul>
-       <li repeat.for="greeting of greetings"> <!-- loop over each greeting, rendering an li -->
-           ${greeting} <!-- render the greeting using one-way binding -->
+       <li repeat.for="greeting of greetings"> 
+           ${greeting}
        </li>
     </ul>
+  <hr/>
+  <!-- add default two-way binding to a new greeting property -->  
+  <input placeholder="add greeting" value.bind="greeting"> 
+  </input>
+  <!-- delegate the button click the the addGreeting method -->
+  <button click.delegate="addGreeting()"></button>
  </template>
 ```
+To make use of these messages published on the `EventAggregator` you need to use the second key method `subscribe` which takes the name of the channel you're subscribing to `greeting-added` and a function to call when the event is received. One important thing to note here is that the subscribe method returns a `subscription` object which needs to be disposed of when you're finished with it (for example when the user navigates away from a particular screen in the app), otherwise you'll continue to recieve zombie messages even when that screen is no longer active. This is not required on the `subscribeOnce` method since as the name suggests it will only listen for one message on the channel before closing up shop.
+
+**app.js - (main app view-model, EventAggregator added)**
+
+```js 
+import {EventAggregator} from 'aurelia-event-aggregator';
+import {inject} from 'aurelia-framework;
+
+@inject(EventAggregator)
+export class App{
+  
+  constructor(eventAggregator){
+    this.eventAggregator = eventAggregator;
+  }
+
+  attached(){
+    this.greetingAddedSubscription = 
+    this.eventAggregator.subscribe(`greeting-added`, greeting => {
+       alert(greeting);
+    });
+  }
+  
+  detached(){
+    //clean up the subscription when app component is removed from the DOM
+    this.greetingAddedSubscription.dispose();
+  }
+}
+```
+
 
 ## Convention over Configuration
 > Convention over configuration (also known as coding by convention) is a software design paradigm used by software frameworks that attempt to decrease the number of decisions that a developer using the framework is required to make without necessarily losing flexibility.
