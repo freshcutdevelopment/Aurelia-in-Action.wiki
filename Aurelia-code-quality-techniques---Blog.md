@@ -104,7 +104,38 @@ How different does this use case sound from the component hierarchy present in A
 ### The Aurelia Event Aggregator
 To use the Aurelia event aggregator you simply import the `EventAggregator` class from the `aurelia-event-aggregator` package. If you're using the [Aurelia CLI](http://aurelia.io/hub.html#/doc/article/aurelia/framework/latest/the-aurelia-cli/1) as your project creation tool then this should be installed by default, if not then you can install this package using npm (`npm install aurelia-event-aggregator`). Once you've imported the event aggregator into a class in your application (typically a view-model) you can inject it using DI (which provides you with a shared instance). To demonstrate I've added the `EventAggregator` to the `greeter` view-model, to publish a `greeting` event whenever a user adds a new greeting to the list:
 
+**greeter.js**
 
+```js
+import {inject} from 'aurelia-framework';
+import {GreeterService} from './services/greeter-service.js';
+
+@inject(GreeterService)
+export class Greeter{
+  constructor(greeterService){
+    this.greeterService = greeterService;
+  }
+  attached(){ //called when the greeter component is attached to the DOM
+    this.greetings = this.greeterService.loadGreetings();
+  }
+}
+```
+
+This greeter view-model would have a corresponding view `greeter.html` which simply renders the greetings to a list:
+
+**greeter.html**
+
+```html
+ <template>
+    <h2>Greetings</h2>
+    <hr/>
+    <ul>
+       <li repeat.for="greeting of greetings"> <!-- loop over each greeting, rendering an li -->
+           ${greeting} <!-- render the greeting using one-way binding -->
+       </li>
+    </ul>
+ </template>
+```
 
 The `EventAggregator` class has 
 
