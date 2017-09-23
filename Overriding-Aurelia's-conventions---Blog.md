@@ -1,0 +1,2 @@
+
+If you're interested in learning more about how Aurelia's decorators are implemented, I'd recommend taking a look at the source code https://github.com/aurelia/templating/blob/19b1fb9651eebda7dba408c0af76a6e45ed17a44/src/decorators.js. Conveniently the implementation for all of the key decorators (that I can see anyway) is contained within this file. The implementation for many of these is actually quite simple and gives you clues as to how you would create your own.
