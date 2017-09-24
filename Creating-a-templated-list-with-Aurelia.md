@@ -54,3 +54,21 @@ Next, we need to create the corresponding HTML template for this custom element 
   </ul>
 </template>
 ```
+For the custom element itself we'll create an HTML only custom element `<pokemon>` which uses a [surrogate behavior](http://aurelia.io/hub.html#/doc/article/aurelia/templating/latest/templating-custom-elements/5) to create a `model` binding on the `template` element:
+
+```html
+<template bindable="model">
+    <div class="d-flex w-100 justify-content-between">
+      <h5 class="mb-1 ${model.color}">${model.name}</h5>
+      <small>${model.category}</small>
+    </div>
+    <hr/>
+    <div class="d-flex w-100 justify-content-between">
+      <img src="${model.imageSource}"/> 
+      <p class="mb-1">
+        ${model.description}
+      </p>
+    </div>
+</template>        
+```
+
