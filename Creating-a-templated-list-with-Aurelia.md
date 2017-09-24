@@ -43,12 +43,12 @@ function makePartReplacementFromContent(viewCompiler, viewResources, element, be
   }
 }
 ```
-Next we need to create the corresponding HTML template for this custom element view-model:
+Next, we need to create the corresponding HTML template for this custom element view-model. This is a basic Bootstrap 4 list-group, the secret sauce is this bit `<template replaceable part="item-template">${defaultValue(item)}</template>` which defines a replaceble template to be used for each list item. The `part` to be replaced is the `item-template` which as you'll remember we referenced in the view-model. We've also defined a `defaultValue` method (passed by the consumer) which is used to specify a default value in case the consumer doesn't include any element content `${defaultValue(item)}`. We'll use this to render the Pokemon's name in the default case:
 
 ```html
 <template>
   <ul class="list-group">
-    <li repeat.for="item of itemsSource" href="#" class="list-group-item">
+    <li repeat.for="item of itemsSource" class="list-group-item">
       <template replaceable part="item-template">${defaultValue(item)}</template>
     </li>
   </ul>
