@@ -73,4 +73,30 @@ For the custom element itself we'll create an HTML only custom element `<pokemon
     </div>
 </template>        
 ```
+## Putting it all together
 
+**app.html**
+```html
+<template>
+  <require from="style.css"></require>
+  <require from="list-group"></require>
+  <require from="pokemon.html"></require>
+  
+  <section>
+    <h1>${message}</h1>
+    
+    <hr/>
+    <h3>custom template</h3>
+    <list-group items-source.bind="pokemonItems">
+      <pokemon model.bind="item"></pokemon>
+    </list-group>
+    
+    <hr/>
+    <h3>default template</h3>
+    <list-group items-source.bind="pokemonItems" 
+                default-value.bind="defaultValue">
+    </list-group>
+  </section>
+</template>
+
+```
