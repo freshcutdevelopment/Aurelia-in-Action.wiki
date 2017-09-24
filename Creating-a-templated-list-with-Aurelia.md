@@ -43,3 +43,14 @@ function makePartReplacementFromContent(viewCompiler, viewResources, element, be
   }
 }
 ```
+Next we need to create the corresponding HTML template for this custom element view-model:
+
+```html
+<template>
+  <ul class="list-group">
+    <li repeat.for="item of itemsSource" href="#" class="list-group-item">
+      <template replaceable part="item-template">${defaultValue(item)}</template>
+    </li>
+  </ul>
+</template>
+```
