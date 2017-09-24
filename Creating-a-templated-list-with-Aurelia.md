@@ -74,7 +74,7 @@ For the custom element itself we'll create an HTML only custom element `<pokemon
 </template>        
 ```
 ## Putting it all together
-With the templated `list-group` custom element and the `pokemon` custom element defined we can now `require` both of these into the `app.html` root view. The `list-group` can either be templated (by injecting custom HTML into the `<list-group>` node, or non-templated (by specifying a function used to get the text representation of the item). It's worth noting here that we could inject any HTML under the `list-group` element. For example we could do something like `<h2>${item.name}</h2>` to achieve a different effect.
+With the templated `list-group` custom element and the `pokemon` custom element defined we can now `require` both of these into the `app.html` root view. The `list-group` can either be templated (by injecting custom HTML into the `<list-group>` node), or non-templated (by specifying a function used to get the text representation of the item). It's worth noting here that we could inject any HTML under the `list-group` element. For example we could do something like `<h2>${item.name}</h2>` to achieve a different effect.
 
 **app.html**
 ```html
