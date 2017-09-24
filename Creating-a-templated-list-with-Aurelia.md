@@ -6,6 +6,8 @@ However, one drawback of slots is that they're not supported inside of repeaters
 
 ## Creating the custom element
 To begin, we'll create a custom element which uses the `processContent` custom attribute to replace the custom element content, transforming it into a replaceable part. You'll notice that we're importing the `{FEATURE}` module from the `aurelia-pal` package to ensure that the `<template>` element exists (it doesn't in IE). A cleaner way to do this would be to use the `DOM.createTemplateElement` introduced in the late [late August Aurelia release](http://blog.aurelia.io/2017/08/30/aurelia-release-notes-late-august-2017/).The `DOM.createTemplateElement` method creates method polyfills this element type and creates one for you, returning a new element of type `HTMLElement`. 
+
+The `processContent(processor: boolean | Function)` decorator takes either a boolean (which can be used to tell the templating engine not to process the content of the template because you want to manage this yourself), or a function which can be used to process the content. In this case, we're creating a `makePartReplacementFromContent` function which we'll use to do the template transformation. This example custom element is taken pretty much verbatim from a [Stack Overflow answer](https://stackoverflow.com/questions/43306744/using-custom-element-content-as-item-template/43325889#43325889) by Jeremy Danyow (the current owner of Aurelia's binding engine). 
 ```js
 import {bindable, processContent} from 'aurelia-templating';
 import {FEATURE} from 'aurelia-pal';
