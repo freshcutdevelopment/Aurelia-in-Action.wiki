@@ -102,5 +102,5 @@ With the templated `list-group` custom element and the `pokemon` custom element 
 
 ```
 ## In summary
-You can use Aurelia's content projection to create custom elements that feel just like native DOM elements, and which a flexible enough to use a blueprints to create more specific kinds of elements. Because of Aurelia's extensibility we were able to overcome what at first seemed a framework limitation by using the `processContent` attribute to ovveride the default way that the templating engine processes template content. This is only one example of how you can override Aurelia's default behavior. Using other decorators such as `customElement`, `customAttribute`, `inlineView`, and `noView` there is much more you can do.
+You can use Aurelia's content projection to create custom elements that feel just like native DOM elements and are flexible enough to use as blueprints to create more specific kinds of elements. Because of Aurelia's extensibility, we were able to overcome what at first seemed a framework limitation by using the `processContent` attribute to override the default way that the templating engine processes template content. This is only one example of how you can override Aurelia's default behavior. Using other decorators such as `customElement`, `customAttribute`, `inlineView`, and `noView` there is much more you can do.
 
