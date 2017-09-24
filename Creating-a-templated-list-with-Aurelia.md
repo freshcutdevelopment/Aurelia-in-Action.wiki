@@ -5,7 +5,7 @@ However, one drawback of slots is that they're not supported inside of repeaters
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/replaceable-parts.png)
 
 ## Creating the custom element
-To begin, we'll create a custom element which uses the `processContent` custom attribute to replace the custom element content, transforming it into a replaceable part:
+To begin, we'll create a custom element which uses the `processContent` custom attribute to replace the custom element content, transforming it into a replaceable part. You'll notice that we're importing the `{FEATURE}` module from the `aurelia-pal` package to ensure that the `<template>` element exists (it doesn't in IE). A cleaner way to do this would be to use the `DOM.createTemplateElement` introduced in the late [late August Aurelia release](http://blog.aurelia.io/2017/08/30/aurelia-release-notes-late-august-2017/).The `DOM.createTemplateElement` method creates method polyfills this element type and creates one for you, returning a new element of type `HTMLElement`. 
 ```js
 import {bindable, processContent} from 'aurelia-templating';
 import {FEATURE} from 'aurelia-pal';
