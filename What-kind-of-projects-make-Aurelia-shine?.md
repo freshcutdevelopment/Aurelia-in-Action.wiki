@@ -24,7 +24,7 @@ SPAs can be structured in several ways, but for our purposes, we can split these
 Figure 1 represents your traditional PHP/JSP/ ASP.NET/ Ruby on Rails-style website. In this model, the user requests the product list, and then the server is responsible for rendering it into an HTML file and returning it to the user. Once the page has reached the client side you may have some simple JavaScript for things, such showing a light box image of a product.
 
 ![Figure 1](https://sean-hunter.io/wp-content/uploads/2017/11/aurelia_server_side_app.png)
-*Figure 1 Server-side applications retrieve the entire page load as one rendered resource from the server (in addition to any CSS and JS that would typically be loaded separately).*
+<sup>*Figure 1 Server-side applications retrieve the entire page load as one rendered resource from the server (in addition to any CSS and JS that would typically be loaded separately).*</sup>
 
 ### Benefits
 * The entire page load is rendered on the server, so scaling the server allows us to improve page load times without us needing to be concerned with the performance of the device used the render the page client side.
@@ -109,3 +109,11 @@ While other framework may pay lip-service to web standards, Aurelia has them at 
 Aurelia has a thriving open source community. With core team members, and other Aurelia aficionados available on [Slack](https://aurelia-js.slack.com/), Gitter (a Slack-like messaging tool for GitHub projects), Stackoverflow, and GitHub, and with the recent addition of the [Aurelia Discourse forum](https://discourse.aurelia.io/), you can always get the help you need to keep up the momentum while building your Aurelia applications.
 
 Hopefully, this article has ignited your interest in Aurelia. To learn more, download the free first chapter of [Aurelia in Action](https://www.manning.com/books/aurelia-in-action) and see [this teaser slide deck](https://www.slideshare.net/ManningBooks/aurelia-in-action) on slideshare.net. 
+
+
+
+
+
+
+
+
