@@ -1,7 +1,7 @@
 To understand what kind of projects Aurelia works best with, this article (excerpted from [Chapter 1 - Aurelia in Action](https://livebook.manning.com/#!/book/aurelia-in-action/chapter-1/1)) looks at several web development models in the context of a sample application. With each model, we'll review the strengths and weaknesses, and see where Aurelia fits.
 
 ***
-Save **37%** off Aurelia in Action with code `fccshunter` at manning.com.
+Save **37%** off [Aurelia in Action](https://www.manning.com/books/aurelia-in-action) with code `fccshunter` at [manning.com](https://www.manning.com/).
 ***
 
 Aurelia is a front-end JavaScript framework focused on building rich web applications. Like other frameworks such as Angular and EmberJS, Aurelia is a single-page application development framework (SPA). This means that Aurelia applications deliver the entire user experience on one page without requiring the page to be reloaded during use. At its core, writing an Aurelia application is just writing a JavaScript application. But, Aurelia applications are written with the latest versions of JavaScript (ES2015 and beyond or Typescript). The Aurelia framework has all the tools that you need to build the rich and responsive web applications that users expect today, using coding conventions closely aligned to web standards. 
