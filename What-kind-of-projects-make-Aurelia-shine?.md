@@ -1,7 +1,7 @@
 To understand what kind of projects Aurelia works best with, this article (excerpted from [Chapter 1 - Aurelia in Action](https://livebook.manning.com/#!/book/aurelia-in-action/chapter-1/1)) looks at several web development models in the context of a sample application. With each model, we'll review the strengths and weaknesses, and see where Aurelia fits.
 
 ***
-Save **37%** off [Aurelia in Action](https://www.manning.com/books/aurelia-in-action) with code `fccshunter` at [manning.com](https://www.manning.com/).
+Save **40%** off [Aurelia in Action](https://www.manning.com/books/aurelia-in-action) with our special Aurelia community discount code `aureliash40` at [manning.com](https://www.manning.com/).
 ***
 
 Aurelia is a front-end JavaScript framework focused on building rich web applications. Like other frameworks such as Angular and EmberJS, Aurelia is a single-page application development framework (SPA). This means that Aurelia applications deliver the entire user experience on one page without requiring the page to be reloaded during use. At its core, writing an Aurelia application is just writing a JavaScript application. But, Aurelia applications are written with the latest versions of JavaScript (ES2015 and beyond or Typescript). The Aurelia framework has all the tools that you need to build the rich and responsive web applications that users expect today, using coding conventions closely aligned to web standards. 
@@ -80,7 +80,7 @@ The Aurelia team is working on a technology called Server Render. Like the name 
 In a way, this model gives us the best of both worlds. The initial render can be done server side, which resolves the issues of unpredictable page-load times and crawler accessibility, but still provides the rich interactive experience that users expect when the page is loaded.
 
 ### Drawbacks
-At the time of writing this is still under development for Aurelia. There is also a possibility that this approach will add more complexity to the system architecture by requiring setup of additional components on the server side.
+At the time of writing this is still under development for Aurelia. There is also a possibility that this approach will add more complexity to the system architecture by requiring the setup of additional components on the server side.
 
 ## So where does Aurelia sit?
 At its heart, Aurelia is designed to manage your entire web application in the style of: client-side rendered SPA. Any web application where you need a high level of interaction from the user that goes beyond simple content consumption is a good fit for Aurelia. Some example applications that would be a great fit for Aurelia include:
@@ -91,7 +91,7 @@ At its heart, Aurelia is designed to manage your entire web application in the s
 * An office style application (such as Google Docs)
 * An admin portal for a website (like the WordPress admin panel)
 
-What these have in common is a user interaction model that is more like a traditional desktop application than what you’d historically think of as a web site. In our e-commerce example buy-stuff.com, a great candidate would be a separate side-kick site to the main website that would be used to handle the administrative operations. You might also use Aurelia to build the shopping cart or blog comment website components as modules of the larger site.
+What these have in common is a user interaction model that is more like a traditional desktop application than what you’d historically think of as a website. In our e-commerce example buy-stuff.com, a great candidate would be a separate side-kick site to the main website that would be used to handle the administrative operations. You might also use Aurelia to build the shopping cart or blog comment website components as modules of the larger site.
 
 ## What makes Aurelia different?
 With the substantial number of SPA frameworks available today, from the heavy hitters like Angular and React to up-and-comers like to Vue and Mithril, it’s important to consider what makes Aurelia different. What unique value does Aurelia provide that makes it a stand-out choice for building your web applications? I present you with the Aurelia cheat-sheet, four reasons that you can give to your teammates when they ask you this question.
@@ -103,10 +103,10 @@ Aurelia applications are built by composing together components built with plain
 Aurelia is developed following the philosophy of Convention over Configuration (one of the key reasons why it’s clean and simple – see point 1). Convention over Configuration means having reasonable defaults rather than requiring developers to manually specify every option. But what if the convention doesn’t suit you? Aurelia makes it easy to override the default conventions when necessary. 
 
 ### 3 - When it comes to web standards, Aurelia is a pro
-While other framework may pay lip-service to web standards, Aurelia has them at its core—in its bones. Wherever possible, Aurelia adopts the standard browser implementation of a feature, rather than creating a framework specific abstraction. A simple example of this is Aurelia’s HTML templates, which come directly out of the Web Components Specifications (you can find out more about templates and the Web Components specifications on the [Mozilla Developer Network](https://developer.mozilla.org/en/docs/Web/HTML/Element/template)).
+While other frameworks may pay lip-service to web standards, Aurelia has them at its core—in its bones. Wherever possible, Aurelia adopts the standard browser implementation of a feature, rather than creating a framework specific abstraction. A simple example of this is Aurelia’s HTML templates, which come directly out of the Web Components Specifications (you can find out more about templates and the Web Components specifications on the [Mozilla Developer Network](https://developer.mozilla.org/en/docs/Web/HTML/Element/template)).
 
 ### 4 - When it comes to open source, community is king
-Aurelia has a thriving open source community. With core team members, and other Aurelia aficionados available on [Slack](https://aurelia-js.slack.com/), Gitter (a Slack-like messaging tool for GitHub projects), Stackoverflow, and GitHub, and with the recent addition of the [Aurelia Discourse forum](https://discourse.aurelia.io/), you can always get the help you need to keep up the momentum while building your Aurelia applications.
+Aurelia has a thriving open source community. With core team members, and other Aurelia aficionados available on [Slack](https://aurelia-js.slack.com/), Gitter (a Slack-like messaging tool for GitHub projects), StackOverflow, and GitHub, and with the recent addition of the [Aurelia Discourse forum](https://discourse.aurelia.io/), you can always get the help you need to keep up the momentum while building your Aurelia applications.
 
 Hopefully, this article has ignited your interest in Aurelia. To learn more, download the free first chapter of [Aurelia in Action](https://www.manning.com/books/aurelia-in-action) and see [this teaser slide deck](https://www.slideshare.net/ManningBooks/aurelia-in-action) on slideshare.net. 
 
