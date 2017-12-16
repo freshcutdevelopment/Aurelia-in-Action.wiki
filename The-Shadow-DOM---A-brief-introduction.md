@@ -15,6 +15,7 @@ You can use the Shadow DOM today by using the `element.attachShadow` method. In 
   </html>
 ```
 **Listing 1 using the Shadow DOM web component API – vanilla-shadow-dom.html**
+
 If we take this one step further and mix this with custom elements, we’ll begin by declaring a simple empty `info-card` template, `<template id="info-card>`. This template takes a message as input, which it will render into the template content. We’ll then hook into the `createdCallback` method, importing the info card node `document.importNode(infoCard.content, true)`, creating a new `shadowRoot` node `this.createShadowRoot()` and attaching the new `info-card` node to the DOM using `root.appendChild(infoCardInstance)`. Finally, we register the new custom element with the DOM using the `customElements.define('x-info-card', XInfoCard)` method, as shown in listing 2. 
 
 ```html
