@@ -61,3 +61,20 @@ If you copy this HTML into a text file called `shadow-dom-basics.html` and load 
 
 Anything inside the `#shadow-root DOM` node is invisible to the light DOM. For example, if we attempted to access the `<p>Hello World</p>` node using jQuery, we’d receive an empty node list in response. Also, if we applied styles to the `<p>` tag using CSS in the parent document, our `<p>` tag in the `x-info-card` component would also be protected.
 
+#Shadow DOM Slots
+Apart from isolation, there is another handy feature of the Shadow DOM called slots (chapter 9), which allows you to define a placeholder in your component into which you can inject custom HTML. For example, we could define a header and body slot in the `x-info-card` template as shown in listing 3.
+
+```html
+<template id="info-card">
+   <!-- Define a slot named "header" into which custom header HTML can be projected -->
+   <slot name="header"><h1>To be replaced with header</h1></slot>
+   
+   <!-- Define a slot named "body" into which custom body HTML can be projected -->
+   <slot name="body"><p>To be replaced with body </p></slot>
+</template>
+```
+
+**Listing 3 Using Shadow DOM slots in HTML templates – info-card.html**
+
+
+
