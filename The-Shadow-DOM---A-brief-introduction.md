@@ -109,7 +109,7 @@ You can then use these slots, projecting your own custom HTML fragments into eac
                 <slot name="header">To be replaced with header</slot>
                 <div class="card-body">
                     <slot name="body"> <!-- Define a shadow DOM slot name "body" as a placeholder for body content -->
-<p>To be replaced with body </p> #C
+<p>To be replaced with body </p> 
 </slot>
                 </div>
             </div>
@@ -148,6 +148,10 @@ You can then use these slots, projecting your own custom HTML fragments into eac
         </x-info-card>
     </body>
 </html>
-
 ```
 **Listing 12.11 Using Shadow DOM slots – shadow-dom-basics.html*
+
+With the addition of Shadow DOM slots to our example page, the resulting components now show the HTML fragments that we injected into the header and body slots. You can also try this out using this GitHub Gist https://gist.run/?id=3f05d02942eae360e8e010ea91fee48d  The resulting example looks like figure 2.
+
+![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom-slots.png)
+**Figure 2 custom HTML is projected into Shadow DOM slots defined in custom templates. **
