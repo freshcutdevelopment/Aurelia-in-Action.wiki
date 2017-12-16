@@ -1,6 +1,6 @@
-You can use the Shadow DOM today by using the `element.attachShadow` method. In listing 12.8, we query for a `#componentHost` element and then attach a new subtree to it using the `element.innerHtml` method.
+You can use the Shadow DOM today by using the `element.attachShadow` method. In listing 1, we query for a `#componentHost` element and then attach a new subtree to it using the `element.innerHtml` method.
 
-**Listing 12.8**
+**Listing 1**
 ```html
 <html>
     <head></head>
