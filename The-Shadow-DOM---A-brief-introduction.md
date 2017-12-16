@@ -73,8 +73,81 @@ Apart from isolation, there is another handy feature of the Shadow DOM called sl
    <slot name="body"><p>To be replaced with body </p></slot>
 </template>
 ```
-
 **Listing 3 Using Shadow DOM slots in HTML templates – info-card.html**
 
+You can then use these slots, projecting your own custom HTML fragments into each slot location. The following example shows how you could inject a header and body fragment into the `info-card` custom element.
 
 
+
+```html
+<html>
+    <head></head>
+    <body>
+        <template id="info-card">
+            <!-- Inline styles applied directly to this custom element only within the shadow root node -->
+            <style> 
+                .card-content { 
+                    border:1px solid grey;    
+                    width: 500px;
+                    height: 150px;
+                    margin-bottom:10px;
+                    padding:20px;
+                    color: #777;
+                    background-color: #F7F7F7;
+                    font-family: 'Source Sans Pro', 
+                     Helvetica, 'Open Sans', sans-serif;
+                } 
+                
+                .card-body{
+                    background-color:white;
+                    padding:10px;
+                    padding-bottom: 30px;
+                }
+            </style>
+            <div class="card-content">
+                <!-- Define a shadow DOM slot named "header" as a placeholder for header content -->
+                <slot name="header">To be replaced with header</slot>
+                <div class="card-body">
+                    <slot name="body"> <!-- Define a shadow DOM slot name "body" as a placeholder for body content -->
+<p>To be replaced with body </p> #C
+</slot>
+                </div>
+            </div>
+        </template>
+    
+        <script>
+          customElements.define('x-info-card', //Define the x-info-card custom element
+            class extends HTMLElement {
+                constructor() {
+                super();
+                var template = document
+                    .getElementById('info-card')
+                    .content;
+                const shadowRoot = this.attachShadow({mode: 'open'})
+                    .appendChild(template.cloneNode(true));
+            }
+        });
+        </script>
+    
+        <x-info-card> <!-- Use the custom element -->
+            <span slot="header"> <!-- Project the custom heading HTML into the heading slot -->
+                 <h1>slot header content - card 1</h1> <!-- Project the custom body HTML into the body slot -->
+            </span>
+            <span slot="body">
+                 <span>slot body content - card 1</span>
+            </span>
+        </x-info-card>
+    
+        <x-info-card>
+            <span slot="header">
+                 <h1>slot header content - card 2</h1>
+            </span>
+            <span slot="body">
+                 <span>slot body content - card 2</span>
+            </span>
+        </x-info-card>
+    </body>
+</html>
+
+```
+**Listing 12.11 Using Shadow DOM slots – shadow-dom-basics.html*
