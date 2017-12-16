@@ -15,4 +15,41 @@ You can use the Shadow DOM today by using the `element.attachShadow` method. In 
     </body>
   </html>
 ```
-If we take this one step further and mix this with custom elements, we’ll begin by declaring a simple empty `info-card` template, `<template id="info-card>`. This template takes a message as input, which it will render into the template content. We’ll then hook into the `createdCallback` method, importing the info card node `document.importNode(infoCard.content, true)`, creating a new `shadowRoot` node `this.createShadowRoot()` and attaching the new `info-card` node to the DOM using `root.appendChild(infoCardInstance)`. Finally, we register the new custom element with the DOM using the `customElements.define('x-info-card', XInfoCard)` method, as shown in listing 12.9. 
+If we take this one step further and mix this with custom elements, we’ll begin by declaring a simple empty `info-card` template, `<template id="info-card>`. This template takes a message as input, which it will render into the template content. We’ll then hook into the `createdCallback` method, importing the info card node `document.importNode(infoCard.content, true)`, creating a new `shadowRoot` node `this.createShadowRoot()` and attaching the new `info-card` node to the DOM using `root.appendChild(infoCardInstance)`. Finally, we register the new custom element with the DOM using the `customElements.define('x-info-card', XInfoCard)` method, as shown in listing 2. 
+
+**Listing 2**
+```html
+<html>   
+    <body>
+        <!-- Define the info-card HTML template to be used for the custom element -->
+        <template id="info-card">
+        </template>
+        <script>
+             //Create the info-card custom element by extending HTMLElement
+            class XInfoCard extends HTMLElement {
+                static get observedAttributes() { return ['message']; } //Observe the message attribute
+                
+                //Listen for changes to the message attribute, and respond by setting the info-card content
+                attributeChangedCallback(attr, oldValue, newValue) {
+                    if (attr == 'message') {
+                        this.textContent = newValue;
+                    }  
+                }
+
+                createdCallback(){
+                    let infoCard = document.querySelector('#info-card');
+                    let infoCardInstance =
+                    document.importNode(infoCard.content, true);
+                    //Create a new #shadowRoot and append the x-info-card element
+                    let root = this.createShadowRoot();                 
+                    root.appendChild(infoCardInstance);          
+                };
+            }
+            //Define the x-info-card element to register it with the browser
+            customElements.define('x-info-card', XInfoCard); 
+        </script>
+        <x-info-card message="hello world!"></x-info-card> <!--  Use the new custom element -->
+  </body>
+</html>
+```
+
