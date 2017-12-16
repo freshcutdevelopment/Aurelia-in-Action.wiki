@@ -1,6 +1,5 @@
 You can use the Shadow DOM today by using the `element.attachShadow` method. In listing 1, we query for a `#componentHost` element and then attach a new subtree to it using the `element.innerHtml` method.
 
-**Listing 1**
 ```html
 <html>
     <head></head>
@@ -15,9 +14,9 @@ You can use the Shadow DOM today by using the `element.attachShadow` method. In 
     </body>
   </html>
 ```
+**Listing 1 using the Shadow DOM web component API – vanilla-shadow-dom.html**
 If we take this one step further and mix this with custom elements, we’ll begin by declaring a simple empty `info-card` template, `<template id="info-card>`. This template takes a message as input, which it will render into the template content. We’ll then hook into the `createdCallback` method, importing the info card node `document.importNode(infoCard.content, true)`, creating a new `shadowRoot` node `this.createShadowRoot()` and attaching the new `info-card` node to the DOM using `root.appendChild(infoCardInstance)`. Finally, we register the new custom element with the DOM using the `customElements.define('x-info-card', XInfoCard)` method, as shown in listing 2. 
 
-**Listing 2**
 ```html
 <html>   
     <body>
@@ -52,7 +51,9 @@ If we take this one step further and mix this with custom elements, we’ll begi
   </body>
 </html>
 ```
+**Listing 2 Using the Shadow DOM with custom elements and HTML templates – shadow-dom-basics.html**
+
 If you copy this HTML into a text file called `shadow-dom-basics.html` and load it in the browser, you’ll notice that the custom element content has been injected under a shadow root node, meaning that the contents are isolated from any styles applied to the light DOM (the regular DOM outside of the Shadow DOM sub-tree). You can also try this out on [GistRun](https://sean-hunter.io/aia-vanilla-shadowdom). Figure 1 shows how the info-card custom element contents are now injected underneath a new `#shadow-root` node. 
 
-**Figure 1**
+**Figure 1 shows the shadow DOM subtree injected under the x-info-card node.**
 ![](https://sean-hunter.io/wp-content/uploads/2017/09/shadow-dom.png)
